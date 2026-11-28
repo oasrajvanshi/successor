@@ -64,3 +64,6 @@
 .journey .block, .journey .hmw-section, .journey .funnel { padding-left: clamp(1.25rem, 3vw, 2.75rem); }
 
 .group-statement { max-width: 22ch; margin: 1.5rem auto 0; text-align: center; font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; font-size: clamp(1.8rem, 3.6vw, 3rem); color: var(--tomato); }
+
+/* nothing on this page should push it wider than the screen */
+html, body { overflow-x: clip; }

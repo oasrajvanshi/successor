@@ -167,9 +167,20 @@
       el.style.strokeDasharray = len;
       return { el, len, cum };
     };
+    // each gap gets a fine, curling strand, like a single hair falling straight down
+    const strand = ([a, b]) => {
+      const len = b[1] - a[1], pitch = narrow ? 16 : 22, turnsN = Math.max(2, Math.round(len / pitch));
+      const v = len / (turnsN * 2 * Math.PI), A = narrow ? 6 : 9, B = v * 2.1, pts = [];
+      const N = turnsN * 40;
+      for (let k = 0; k <= N; k++) {
+        const t = k / N, th = t * turnsN * 2 * Math.PI, env = Math.sin(Math.PI * t);   // calm at both ends
+        pts.push([a[0] + A * env * Math.sin(th), a[1] + v * th - B * env * Math.sin(th + Math.PI / 2) + B * env]);
+      }
+      return pts;
+    };
     threads = [
       ...TEAM.map((p, i) => make(phase1[i], p.colour, narrow ? 3 : 5)),
-      ...segs.map(s => make(s, ink, narrow ? 3 : 4))
+      ...segs.map(s => make(strand(s), ink, narrow ? 1.3 : 1.6))
     ];
     onScroll();
   }
