@@ -1,0 +1,124 @@
+:root {
+  --paper: #F1EBE0;
+  --paper-2: #E9E1D3;
+  --grey: #8E908B;
+  --red: #C2321F;
+  --teal: #2F7F8A;
+  --ink: #2B2B29;
+  --ink-soft: #5D5C58;
+  --sticker: #F2B52E;
+  --tomato: #E0452B;
+  --mustard: #F2B52E;
+  --cobalt: #2E4FA3;
+  --pink: #EE8FB5;
+  --green: #1F6B4F;
+  --orange: #EE7A2F;
+  --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --text: "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 1.05rem; line-height: 1.6; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 3px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 10; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: 100vh; padding: 2.5rem clamp(1.25rem, 3vw, 2.75rem) 2rem; display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); grid-template-rows: auto 1fr auto; gap: 1rem 2rem; }
+
+.hero-left { grid-column: 1; grid-row: 1 / span 2; align-self: start; position: relative; z-index: 2; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 6.4vw, 7.2rem); line-height: .86; letter-spacing: -0.055em; margin: 0; }
+.hero h1 span { display: block; }
+.hero h1 .grey { color: var(--grey); }
+.hero h1 .red { color: var(--red); }
+.tagline { font-family: var(--display); font-weight: 500; font-size: clamp(1.4rem, 2.4vw, 2.3rem); color: var(--teal); letter-spacing: -0.02em; line-height: 1.25; margin: clamp(2.5rem, 10vh, 7rem) 0 0; max-width: 12ch; }
+
+.keywords { grid-column: 2; grid-row: 1; justify-self: end; width: min(420px, 100%); }
+.kw-title { font-family: var(--display); font-weight: 700; color: var(--teal); font-size: 1.15rem; margin: 0 0 .3rem; border-bottom: 2px solid var(--red); padding-bottom: .2rem; }
+.keywords ul { list-style: none; margin: 0; padding: 0; }
+.keywords li { border-bottom: 2px solid var(--red); }
+.keywords a { display: block; padding: .25rem 0; color: var(--teal); text-decoration: none; font-family: var(--display); font-weight: 500; font-size: 1.15rem; }
+.keywords a:hover { color: var(--red); }
+
+/* The board: prompt in the middle, boxes around it, wires drawn by JS */
+.board { grid-column: 2; grid-row: 2; position: relative; display: grid; align-self: center;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 2.6fr) minmax(150px, 1fr);
+  grid-template-areas:
+    "b1 sticker b2"
+    "b3 prompt b4"
+    "b5 b6 b7";
+  gap: 2.25rem 1.75rem; align-items: center; }
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wire { fill: none; stroke: var(--c, var(--ink)); stroke-width: 7; stroke-linecap: round; opacity: .9; transition: stroke-width .2s, opacity .2s; }
+.wire.thin { stroke-width: 2; stroke-dasharray: 2 7; }
+.wires.dim .wire:not(.on) { opacity: .25; }
+.wire.on { stroke-width: 11; opacity: 1; }
+
+.sticker { grid-area: sticker; justify-self: start; background: var(--sticker); font-weight: 700; padding: .1rem .35rem; font-size: 1rem; }
+
+.box { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 3.6rem; padding: .55rem 1rem;
+  border: 0; border-radius: 999px; background: var(--c); text-decoration: none; color: var(--on, #fff); font-weight: 600;
+  font-family: var(--text); font-size: clamp(1rem, 1.3vw, 1.3rem); line-height: 1.2; transition: transform .2s, box-shadow .2s; }
+.box:hover, .box.on { transform: scale(1.06); box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--c); }
+.board > .box[style*="b1"], .board > .box[style*="b3"], .board > .box[style*="b5"] { justify-self: end; }
+.board > .box[style*="b2"], .board > .box[style*="b4"], .board > .box[style*="b7"] { justify-self: start; }
+.board > .box[style*="b6"] { justify-self: center; }
+
+.prompt { grid-area: prompt; position: relative; z-index: 1; background: var(--paper); padding: .6rem .8rem; border-radius: 28px; margin: 0; text-align: center; font-size: clamp(1.2rem, 1.8vw, 1.9rem); line-height: 1.45; color: #4a4a47; }
+.prompt p { margin: 0; }
+.prompt .second { font-size: .8em; margin-top: .9rem; color: var(--ink-soft); }
+.prompt footer { font-size: .5em; color: var(--ink-soft); margin-top: 1.2rem; line-height: 1.5; }
+.prompt footer a { color: var(--teal); }
+.term { font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--c, var(--red)); text-decoration-thickness: .16em; text-decoration-skip-ink: none; text-underline-offset: .18em; transition: color .2s, background .2s; border-radius: 3px; }
+.term.red { color: var(--ink); }
+.term:hover, .term.on { background: color-mix(in srgb, var(--c) 22%, transparent); }
+
+.hint { grid-column: 2; grid-row: 3; text-align: center; color: var(--ink-soft); font-size: .95rem; margin: 0; }
+
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto; min-height: 0; }
+  .hero-left, .keywords, .board, .hint { grid-column: 1; grid-row: auto; }
+  .keywords { justify-self: start; }
+  .tagline { margin-top: 1.25rem; max-width: none; }
+  .wires { display: none; }
+  .board { grid-template-columns: 1fr 1fr; grid-template-areas: "sticker sticker" "prompt prompt" "b1 b2" "b3 b4" "b5 b6" "b7 b7"; gap: .9rem; }
+  .board > .box { justify-self: stretch !important; }
+}
+
+/* ---------- Term sections ---------- */
+.term-section { padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 3vw, 2.75rem); border-top: 2px solid var(--red); scroll-margin-top: 0; }
+.term-section:nth-child(even) { background: var(--paper-2); }
+.term-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2.5rem 4rem; }
+@media (max-width: 860px) { .term-inner { grid-template-columns: 1fr; } }
+.term-label { font-family: var(--text); font-size: .95rem; color: var(--teal); margin: 0 0 .6rem; font-weight: 600; }
+.term-phrase { font-family: var(--display); font-weight: 800; letter-spacing: -0.04em; line-height: .95; font-size: clamp(2.2rem, 4vw, 3.8rem); color: var(--red); margin: 0 0 1.25rem; overflow-wrap: anywhere; }
+.term-keyword { display: inline-block; border: 2px solid var(--red); border-radius: 6px; padding: .45rem .9rem; font-size: 1.2rem; }
+.stanford-quote { margin: 1.75rem 0 0; color: var(--ink-soft); font-style: italic; }
+.term-body h3 { font-family: var(--display); font-weight: 700; color: var(--teal); font-size: 1.25rem; letter-spacing: -0.01em; margin: 0 0 .4rem; }
+.term-body p { margin: 0 0 1.75rem; max-width: 62ch; }
+.term-body ul { margin: 0 0 1.75rem; padding-left: 1.2rem; max-width: 62ch; }
+.term-body li { margin-bottom: .5rem; }
+.term-nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .95rem; }
+.term-nav a { color: var(--teal); }
+
+.site-footer { padding: 2.5rem clamp(1.25rem, 3vw, 2.75rem); border-top: 2px solid var(--red); color: var(--ink-soft); font-size: .95rem; }
+.site-footer a { color: var(--teal); }
+
+/* ---------- The spiral of care (hero motif) ---------- */
+.spiral { display: block; width: clamp(200px, 22vw, 320px); height: auto; margin-top: 1.5rem; overflow: visible; }
+.spiral .seg { fill: none; stroke-width: 15; stroke-linecap: round; }
+.spiral .seg { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: wind .5s ease-out forwards; animation-delay: var(--d); }
+@keyframes wind { to { stroke-dashoffset: 0; } }
+.lantern-glow { animation: glow 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes glow { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .spiral .seg { animation: none; stroke-dashoffset: 0; } .lantern-glow { animation: none; } }
+@media (max-width: 1000px) { .spiral { width: 150px; margin: 1rem 0 0; } }
+
+/* term colours carried into each section */
+.term-section .term-phrase { color: var(--ct, var(--c)); }
+.term-section .term-keyword { border: 0; border-radius: 999px; background: var(--c); color: var(--on, #fff); font-weight: 600; }
+.term-section { border-top: 10px solid var(--c); }
