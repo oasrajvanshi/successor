@@ -94,7 +94,7 @@ window.COMIC = {
           after: ["Sam waits. Alex settles."] },
         { img: "p14", square: true, alt: "In hospital, Linda cries with relief at a photo of her sons on her phone.",
           before: ["In hospital, a photo arrives."],
-          overlays: [ { kind: "text", who: "Sam", text: "We did it, Mum.", photo: "img/comic/p14-photo.webp", photoAlt: "Sam’s photo: Alex and Sam together in the bathroom, calm.", x: 58, y: 6, w: 38 } ] }
+          overlays: [ { kind: "text", who: "Sam", text: "We did it, Mum.", photo: "img/comic/p14-photo.webp", photoAlt: "Sam’s selfie with Alex after bath time, both smiling, Alex wrapped in a blue towel.", x: 58, y: 6, w: 38 } ] }
       ]
     },
     {
