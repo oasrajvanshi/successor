@@ -74,8 +74,6 @@
             <p>${esc(t.reading)}</p>
             <h3>Target area</h3>
             <p>${esc(t.target)}</p>
-            <h3>In the lantern</h3>
-            <ul>${t.lantern.map(l => `<li>${esc(l)}</li>`).join("")}</ul>
           </div>
           <nav class="term-nav" aria-label="Move between phrases">
             <a href="#prompt">Back to the prompt</a>
@@ -93,13 +91,13 @@
     document.getElementById(b.getAttribute("aria-controls")).hidden = open;
   }));
 
-  /* ---------- What we walked in with: faces that open into thoughts ---------- */
+  /* ---------- What we walked in with: heads that open, ideas that pop out ---------- */
   if ($("#minds") && TEAM.length) {
     $("#minds").innerHTML = TEAM.map((p, i) => {
       const first = p.name.split(" ")[0];
-      return `<li class="mind" style="--c:${p.colour}">
-        <button class="face" type="button" aria-expanded="false" aria-controls="mind-${p.id}">${window.drawFigure(p, i, TEAM.length, { head: true })}<span class="face-name">${esc(first)}</span></button>
-        <div class="thought" id="mind-${p.id}"><p>${esc(first)} cared about</p><ul>${p.minds.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div>
+      return `<li class="mind" style="--c:${p.colour};--on:${p.on || "#fff"}">
+        <button class="face" type="button" aria-expanded="false" aria-describedby="mind-${p.id}">${window.drawFigure(p, i, TEAM.length, { head: true })}<span class="face-name">${esc(first)}</span></button>
+        <ul class="ideas" id="mind-${p.id}" aria-label="What ${esc(first)} walked in with">${p.minds.map(m => `<li>${esc(m)}</li>`).join("")}</ul>
       </li>`;
     }).join("");
     $$(".mind .face").forEach(btn => btn.addEventListener("click", () => {
@@ -107,6 +105,43 @@
       $$(".mind.open").forEach(o => { o.classList.remove("open"); o.querySelector(".face").setAttribute("aria-expanded", "false"); });
       if (open) { li.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
     }));
+  }
+
+  /* ---------- Four threads, one from each head, spiral down into the prompt ---------- */
+  function drawSpiral() {
+    const sv = $("#spiral-down"); if (!sv) return;
+    const box = sv.getBoundingClientRect(), W = box.width, H = box.height;
+    const C = [W / 2, H * 0.52], turns = 1.35;
+    const R0 = Math.min(W * 0.36, 210);
+    const heads = $$(".mind .bust").map(b => { const r = b.getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.bottom - box.top + 34]; });
+    let out = "";
+    heads.forEach((S, i) => {
+      const th0 = Math.atan2(S[1] - C[1], S[0] - C[0]);
+      const P0 = [C[0] + R0 * Math.cos(th0), C[1] + R0 * Math.sin(th0)];
+      const k1 = Math.max(40, (P0[1] - S[1]) * 0.6), k2 = R0 * 0.55, T = [-Math.sin(th0), Math.cos(th0)];
+      let d = `M${S[0].toFixed(1)} ${S[1].toFixed(1)} C${S[0].toFixed(1)} ${(S[1] + k1).toFixed(1)} ${(P0[0] - T[0] * k2).toFixed(1)} ${(P0[1] - T[1] * k2).toFixed(1)} ${P0[0].toFixed(1)} ${P0[1].toFixed(1)}`;
+      const steps = 90;
+      for (let k = 1; k <= steps; k++) {
+        const t = k / steps, th = th0 + t * turns * 2 * Math.PI, r = R0 * (1 - t) + 6 * t;
+        d += ` L${(C[0] + r * Math.cos(th)).toFixed(1)} ${(C[1] + r * Math.sin(th)).toFixed(1)}`;
+      }
+      out += `<path d="${d}" style="stroke:${TEAM[i].colour}"/>`;
+    });
+    out += `<path d="M${C[0]} ${C[1]} L${C[0]} ${H + 10}" style="stroke:var(--ink)"/>`;
+    sv.innerHTML = out;
+    if (!sv.dataset.drawn) {
+      const paths = [...sv.querySelectorAll("path")];
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce && "IntersectionObserver" in window) {
+        paths.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+        const io = new IntersectionObserver(es => es.forEach(e => {
+          if (!e.isIntersecting) return;
+          paths.forEach((p, k) => { p.style.transition = `stroke-dashoffset ${k === paths.length - 1 ? .6 : 1.8}s ease-in-out ${k === paths.length - 1 ? 1.8 : k * .12}s`; p.style.strokeDashoffset = 0; });
+          sv.dataset.drawn = "1"; io.disconnect();
+        }), { threshold: .35 });
+        io.observe(sv);
+      } else sv.dataset.drawn = "1";
+    }
   }
 
   /* ---------- Wires from each phrase to its box ---------- */
@@ -192,7 +227,7 @@
 
   }
 
-  const redraw = () => { if (onPrompt) draw(); if (onTeam) drawThread(); };
+  const redraw = () => { if (onPrompt) { draw(); drawSpiral(); } if (onTeam) drawThread(); };
   redraw();
   window.addEventListener("resize", redraw);
   if (document.fonts) document.fonts.ready.then(redraw);
