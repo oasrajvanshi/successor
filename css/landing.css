@@ -45,7 +45,7 @@ a { color: inherit; }
 .keywords a:hover { color: var(--red); }
 
 /* The board: prompt in the middle, boxes around it, wires drawn by JS */
-.board { grid-column: 2; grid-row: 2; position: relative; display: grid; align-self: center;
+.board { grid-column: 2; grid-row: 1 / span 2; position: relative; display: grid; align-self: center;
   grid-template-columns: minmax(150px, 1fr) minmax(0, 2.6fr) minmax(150px, 1fr);
   grid-template-areas:
     "b1 sticker b2"
@@ -156,3 +156,66 @@ a { color: inherit; }
 @media (max-width: 860px) { .cards { grid-template-columns: 1fr 1fr; gap: 1.75rem 1.25rem; } }
 @media (max-width: 480px) { .cards { grid-template-columns: 1fr; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- What we walked in with ---------- */
+.minds-section { padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 3vw, 2.75rem) clamp(2rem, 4vw, 3rem); text-align: center; }
+.minds-title { font-family: var(--display); font-weight: 800; letter-spacing: -0.04em; font-size: clamp(2rem, 4.5vw, 3.6rem); line-height: 1; margin: 0; color: var(--grey); }
+.minds-hint { color: var(--ink-soft); margin: .6rem 0 0; }
+.minds { list-style: none; padding: 0; margin: clamp(14rem, 22vw, 16rem) auto 0; max-width: 900px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.mind { position: relative; }
+.face { all: unset; cursor: pointer; display: grid; justify-items: center; gap: .4rem; width: 100%; border-radius: 18px; }
+.face:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.bust { width: clamp(84px, 13vw, 150px); height: auto; border-radius: 50%; background: color-mix(in srgb, var(--c) 28%, var(--paper)); transition: transform .25s, box-shadow .25s; }
+.mind:hover .bust, .mind.open .bust, .face:focus-visible .bust { transform: translateY(-4px); box-shadow: 0 0 0 5px var(--paper), 0 0 0 9px var(--c); }
+.face-name { font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+
+.thought { position: absolute; z-index: 3; bottom: calc(100% + 52px); left: 50%; width: min(250px, 86vw); text-align: left;
+  background: var(--paper); border: 4px solid var(--c); border-radius: 28px; padding: .9rem 1.1rem;
+  opacity: 0; transform: translate(-50%, 12px) scale(.92); transform-origin: 50% 100%; pointer-events: none; transition: opacity .25s, transform .3s; }
+.thought::before, .thought::after { content: ""; position: absolute; left: 50%; border: 4px solid var(--c); background: var(--paper); border-radius: 50%; }
+.thought::before { width: 22px; height: 22px; bottom: -30px; transform: translateX(-60%); }
+.thought::after { width: 12px; height: 12px; bottom: -48px; transform: translateX(-20%); }
+.mind:hover .thought, .mind.open .thought, .mind:focus-within .thought { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
+.thought p { margin: 0 0 .35rem; font-weight: 700; color: var(--ink); }
+.thought ul { margin: 0; padding-left: 1.1rem; font-size: .95rem; line-height: 1.45; }
+.thought li { margin-bottom: .25rem; }
+.mind:first-child .thought { left: 0; transform: translate(0, 12px) scale(.92); }
+.mind:first-child:hover .thought, .mind:first-child.open .thought, .mind:first-child:focus-within .thought { transform: translate(0, 0) scale(1); }
+.mind:first-child .thought::before, .mind:first-child .thought::after { left: 28%; }
+.mind:last-child .thought { left: auto; right: 0; transform: translate(0, 12px) scale(.92); }
+.mind:last-child:hover .thought, .mind:last-child.open .thought, .mind:last-child:focus-within .thought { transform: translate(0, 0) scale(1); }
+.mind:last-child .thought::before, .mind:last-child .thought::after { left: 68%; }
+.bridge { font-family: var(--display); font-weight: 500; color: var(--teal); font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.35; letter-spacing: -0.01em; max-width: 40ch; margin: clamp(2rem, 4vw, 3rem) auto 0; }
+@media (max-width: 640px) {
+  .minds { gap: .4rem; margin-top: 15.5rem; }
+  .thought { bottom: calc(100% + 12px); }
+  .face-name { font-size: .95rem; }
+  .mind { position: static; }
+  .minds { position: relative; }
+  .thought, .mind:first-child .thought, .mind:last-child .thought { left: 50%; right: auto; transform: translate(-50%, 12px) scale(.92); }
+  .mind:hover .thought, .mind.open .thought, .mind:focus-within .thought,
+  .mind:first-child.open .thought, .mind:last-child.open .thought, .mind:first-child:hover .thought, .mind:last-child:hover .thought { transform: translate(-50%, 0) scale(1); }
+  .thought::before, .thought::after { display: none; }
+}
+
+/* ---------- Layered term sections ---------- */
+.reveal { font: inherit; font-weight: 600; cursor: pointer; background: transparent; color: var(--ink); border: 2px solid var(--c); border-radius: 999px; padding: .55rem 1.1rem; margin: 0 0 1.75rem; }
+.reveal:hover, .reveal[aria-expanded="true"] { background: var(--c); color: var(--on, #fff); }
+.more[hidden] { display: none; }
+.more { border-left: 4px solid var(--c); padding-left: 1.2rem; margin-bottom: 1.5rem; }
+
+/* ---------- Funnel ---------- */
+.funnel { padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 3vw, 2.75rem); border-top: 10px solid var(--ink); text-align: center; }
+.funnel h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.04em; font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1; margin: 0; }
+.funnel-sub { color: var(--ink-soft); margin: .7rem 0 2.25rem; }
+.funnel-steps { list-style: none; padding: 0; margin: 0 auto; max-width: 980px; display: grid; gap: .6rem; justify-items: center; }
+.funnel-steps li { display: grid; gap: .15rem; background: var(--c); color: #fff; border-radius: 22px; padding: 1rem 1.4rem; }
+.funnel-steps li:nth-child(1) { width: 100%; }
+.funnel-steps li:nth-child(2) { width: 86%; }
+.funnel-steps li:nth-child(3) { width: 72%; color: var(--ink); }
+.funnel-steps li:nth-child(4) { width: 58%; color: var(--ink); }
+.funnel-steps li:nth-child(5) { width: 46%; outline: 4px solid var(--c); outline-offset: 5px; }
+.funnel-steps b { font-family: var(--display); font-size: 1.25rem; letter-spacing: -0.01em; }
+.funnel-steps span { font-size: .98rem; line-height: 1.45; }
+@media (max-width: 700px) { .funnel-steps li:nth-child(n) { width: 100%; } }
+.funnel .start { margin-top: 2.25rem; }

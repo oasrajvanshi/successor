@@ -13,21 +13,18 @@
 </head>
 <body>
   <nav class="topnav"><a href="index.html">← Team Timbits</a></nav>
+  <section class="minds-section" aria-labelledby="minds-title">
+    <h2 id="minds-title" class="minds-title">What we walked in with</h2>
+    <p class="minds-hint">Hover over a face, or tap it, to see what each of us cared about before the challenge.</p>
+    <ul class="minds" id="minds"></ul>
+    <p class="bridge">Here’s how we worked through Stanford’s prompt. Along the way you’ll see what we cared about, and how we landed on our target area at the bottom.</p>
+  </section>
+
   <section class="hero" id="prompt-section" aria-labelledby="dismantle">
     <div class="hero-left">
       <h1 class="dismantle" id="dismantle"><span class="grey">Let’s</span> <span class="grey">dismantle the</span> <span class="red">prompt!</span></h1>
       <p class="tagline">Finding the hidden apparents!</p>
-      <svg class="spiral" id="spiral" viewBox="-160 -160 320 320" role="img" aria-label="A spiral of colour winding around the lantern"></svg>
     </div>
-
-    <aside class="keywords" aria-label="Keywords">
-      <p class="kw-title">KEYWORDS</p>
-      <ul>
-        <li><a href="#t-longer-lives">Two lifespans</a></li>
-        <li><a href="#t-strengthening">Transfer of confidence</a></li>
-        <li><a href="#t-relationships">Circle of care</a></li>
-      </ul>
-    </aside>
 
     <div class="board" id="board">
       <svg class="wires" id="wires" aria-hidden="true"></svg>
@@ -54,11 +51,25 @@
 
   <main id="terms"></main>
 
+  <section class="funnel" id="target" aria-labelledby="funnel-title">
+    <h2 id="funnel-title">How we landed on our target area</h2>
+    <p class="funnel-sub">Each phrase in the prompt narrowed the question a little more.</p>
+    <ol class="funnel-steps">
+      <li style="--c: var(--cobalt)"><b>Everyone living longer</b><span>Longer lives mean more years of being cared for, and of caring.</span></li>
+      <li style="--c: var(--teal)"><b>People who care for someone</b><span>Care sits with a circle of people, and it is often uneven.</span></li>
+      <li style="--c: var(--mustard)"><b>Parents whose caring never ends</b><span>Parents of a child with high support needs care for a lifetime, into their own old age.</span></li>
+      <li style="--c: var(--orange)"><b>At the moment school support ends</b><span>Around 21, school services stop, and the parent becomes the whole support system.</span></li>
+      <li class="target" style="--c: var(--tomato)"><b>Our target area</b><span>Ageing parents of young adults with high support needs, and the people who will step in after them.</span></li>
+    </ol>
+    <a class="start" href="story.html">Next: meet The Successor</a>
+  </section>
+
   <footer class="site-footer">
     <p>The Successor, by Team Timbits: an entry to the Stanford Center on Longevity Design Challenge, 2026–27. <a href="story.html">The story so far (version 1)</a></p>
   </footer>
 
   <script src="js/terms.js"></script>
+  <script src="js/team.js"></script>
   <script src="js/landing.js"></script>
 </body>
 </html>

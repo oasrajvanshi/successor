@@ -2,7 +2,7 @@
 (function () {
   const TEAM = [
     {
-      id: "daryl", name: "Daryl Patrick Ruiz", role: "Strategy and finance",
+      id: "daryl", minds: ["Parents who never get to retire from care", "Their health and savings, after 50", "The services cliff at 21", "Siblings who may inherit the care", "Carers whose social world shrinks"], name: "Daryl Patrick Ruiz", role: "Strategy and finance",
       bio: "Manager, Strategic Initiatives at BMO. Rotman MBA ’28. Before that: Deloitte, Unilab and Unilever.",
       from: "Manila, Philippines", now: "Toronto", link: "https://www.linkedin.com/in/dpruiz",
       skin: "#C99572", hair: "short", glasses: true, beard: true,
@@ -10,7 +10,7 @@
       outer: "wave", colour: "var(--cobalt)"
     },
     {
-      id: "oas", name: "Oas Rajvanshi", role: "Strategic designer",
+      id: "oas", minds: ["Carers who feel alone", "Neurodivergent families (CareGrid)", "Health and wealth together", "Robots that support carers, not replace them", "Care that others can pick up"], name: "Oas Rajvanshi", role: "Strategic designer",
       bio: "MS Strategic Design & Management, Parsons. Six years in B2B strategy and service design across Europe and the Gulf. Founder of CareGrid.",
       from: "Delhi, India", now: "New York", link: "https://www.linkedin.com/in/oas-rajvanshi-028190179/",
       skin: "#C98E6B", hair: "long", glasses: false,
@@ -18,7 +18,7 @@
       colour: "var(--mustard)"
     },
     {
-      id: "raaghavi", name: "Raaghavi Sivaneson", role: "Creative strategist and UX researcher",
+      id: "raaghavi", minds: ["Older adults keeping their agency", "Growing old at home", "The fear of falling", "Loneliness", "Tech that never feels like being watched"], name: "Raaghavi Sivaneson", role: "Creative strategist and UX researcher",
       bio: "MS Strategic Design & Management, Parsons. Co-founded the design consultancy Arcspazia; projects with Microsoft and the New York Public Library.",
       from: "Sri Lanka", now: "New York", link: "https://www.linkedin.com/in/raaghavi-sivaneson",
       skin: "#A8714E", hair: "long", glasses: true,
@@ -26,7 +26,7 @@
       colour: "var(--tomato)"
     },
     {
-      id: "harsha", name: "Harsha Varthan, PMP", role: "Project leader",
+      id: "harsha", minds: ["Can it actually be built?", "What it costs to make", "Who buys it: families and institutions", "Protecting our IP", "Safety for everyone in the room"], name: "Harsha Varthan, PMP", role: "Project leader",
       bio: "Project Leader II at Ontario Power Generation, delivering nuclear projects. Rotman MBA; B.Tech in Mechanical Engineering.",
       from: "India", now: "Toronto", link: "https://www.linkedin.com/in/harshavarthan-pmp",
       skin: "#8E5A3B", hair: "wavy", glasses: false,
@@ -35,7 +35,8 @@
     }
   ];
 
-  function figure(p, i, n) {
+  function figure(p, i, n, opts) {
+    opts = opts || {};
     const hairC = "#241914";
     const sleeve = p.jacket || p.top;
     const leftOuter = i === 0, rightOuter = i === n - 1;
@@ -44,6 +45,7 @@
     // long hair sits behind the body
     if (p.hair === "long") s += `<path d="M78 96 Q72 52 110 50 Q148 52 142 96 Q150 150 146 214 Q140 226 128 214 Q132 170 128 140 L92 140 Q88 170 92 214 Q80 226 74 214 Q70 150 78 96Z" fill="${hairC}"/>`;
 
+    if (opts.head) return headOnly(p, s, hairC);
     // legs and shoes
     if (p.wide) s += `<path d="M72 258 L106 258 L104 428 L64 428 Q66 340 72 258Z M114 258 L148 258 Q154 340 156 428 L116 428Z" fill="${p.legs}"/>`;
     else s += `<rect x="74" y="258" width="32" height="170" rx="9" fill="${p.legs}"/><rect x="114" y="258" width="32" height="170" rx="9" fill="${p.legs}"/>`;
@@ -72,6 +74,13 @@
       if (p.check) s += `<g stroke="rgba(255,255,255,.14)" stroke-width="1.5">${[170, 194, 218, 242].map(y => `<line x1="68" y1="${y}" x2="152" y2="${y}"/>`).join("")}${[80, 92, 128, 140].map(x => `<line x1="${x}" y1="146" x2="${x}" y2="272"/>`).join("")}</g>`;
     }
 
+    s += face(p, hairC);
+
+    return `<svg class="figure" viewBox="0 0 220 460" role="img" aria-label="Illustration of ${p.name}">${s}</svg>`;
+  }
+
+  function face(p, hairC) {
+    let s = "";
     // neck and head
     s += `<rect x="100" y="114" width="20" height="26" rx="6" fill="${p.skin}"/>`;
     s += `<ellipse cx="110" cy="92" rx="30" ry="35" fill="${p.skin}"/>`;
@@ -88,7 +97,15 @@
     s += `<path d="M101 109 Q110 ${p.beard ? 115 : 116} 119 109" fill="none" stroke="#241914" stroke-width="2.4" stroke-linecap="round"/>`;
     if (p.glasses) s += `<g fill="none" stroke="#241914" stroke-width="2.4"><circle cx="99" cy="92" r="9"/><circle cx="121" cy="92" r="9"/><path d="M108 92 L112 92"/></g>`;
 
-    return `<svg class="figure" viewBox="0 0 220 460" role="img" aria-label="Illustration of ${p.name}">${s}</svg>`;
+    return s;
+  }
+
+  // bust for the "minds" row: shoulders, neck, head, hair, face
+  function headOnly(p, s, hairC) {
+    s += `<path d="M58 176 Q60 140 92 134 L128 134 Q160 140 162 176Z" fill="${p.jacket || p.top}"/>`;
+    if (p.jacket) s += `<path d="M100 134 L110 176 L120 134Z" fill="${p.top}"/>`;
+    if (p.necklace) for (let k = 0; k < 9; k++) { const a = Math.PI * (0.15 + 0.7 * k / 8); s += `<circle cx="${(110 - 18 * Math.cos(a)).toFixed(1)}" cy="${(140 + 12 * Math.sin(a)).toFixed(1)}" r="2.6" fill="${p.necklace}"/>`; }
+    return `<svg class="bust" viewBox="40 34 140 140" aria-hidden="true">${s}${face(p, hairC)}</svg>`;
   }
 
   window.TEAM = TEAM;

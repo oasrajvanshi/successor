@@ -3,7 +3,7 @@
 
 window.TERMS = [
   {
-    id: "robotics",
+    id: "robotics", general: "A robot senses what is happening, decides what to do and acts in the physical world. Unlike an app or a screen, it is present in the room and can show or do something right there.",
     phrase: "robotics",
     keyword: "Sense, decide, act",
     stanford: "How robotics can support longer lives...",
@@ -16,7 +16,7 @@ window.TERMS = [
     ]
   },
   {
-    id: "longer-lives",
+    id: "longer-lives", general: "People are living longer. That also means more years of being cared for, and more years of caring. A longer life is really two stories: the person living it, and the people who look after them.",
     phrase: "longer lives",
     keyword: "Two lifespans",
     stanford: "...support longer lives...",
@@ -29,7 +29,7 @@ window.TERMS = [
     ]
   },
   {
-    id: "strengthening",
+    id: "strengthening", general: "The brief is clear that the robot should not take a person's place. So the question becomes how a machine can make the people around someone more able and more confident, instead of doing the caring itself.",
     phrase: "strengthening, rather than replacing,",
     keyword: "Transfer of confidence",
     stanford: "...while strengthening, rather than replacing, the relationships...",
@@ -42,7 +42,7 @@ window.TERMS = [
     ]
   },
   {
-    id: "relationships",
+    id: "relationships", general: "Care rarely rests on one person. It is a circle of family, friends, neighbours and paid helpers, and that circle keeps changing over a lifetime.",
     phrase: "relationships and communities",
     keyword: "Circle of care",
     stanford: "...the relationships and communities that make those lives worth living.",
@@ -55,7 +55,7 @@ window.TERMS = [
     ]
   },
   {
-    id: "simple",
+    id: "simple", general: "Simple means anyone can use it the first time: no setup, no manual, and nothing new to learn in a stressful moment.",
     phrase: "simple",
     keyword: "No screen, one touch",
     stanford: "...simple, affordable, and socially supportive robotics solutions...",
@@ -68,7 +68,7 @@ window.TERMS = [
     ]
   },
   {
-    id: "affordable",
+    id: "affordable", general: "Affordable means the families who need it can actually own it, not just try it. The cost has to fit the people it is for.",
     phrase: "affordable",
     keyword: "Under $300, no subscription",
     stanford: "...simple, affordable, and socially supportive robotics solutions...",
@@ -81,7 +81,7 @@ window.TERMS = [
     ]
   },
   {
-    id: "every-stage",
+    id: "every-stage", general: "Needs change at every stage of life. The hardest moments are often the transitions between stages, when one kind of support ends before the next one begins.",
     phrase: "every stage of life",
     keyword: "The cliff at 21",
     stanford: "...help people thrive at every stage of life.",

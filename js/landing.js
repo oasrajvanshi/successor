@@ -66,20 +66,48 @@
           <p class="stanford-quote">“${esc(t.stanford)}”</p>
         </div>
         <div class="term-body">
-          <h3>Our reading</h3>
-          <p>${esc(t.reading)}</p>
-          <h3>Target area</h3>
-          <p>${esc(t.target)}</p>
-          <h3>In the lantern</h3>
-          <ul>${t.lantern.map(l => `<li>${esc(l)}</li>`).join("")}</ul>
+          <h3>What it means</h3>
+          <p>${esc(t.general)}</p>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="more-${t.id}">Show where this led us</button>
+          <div class="more" id="more-${t.id}" hidden>
+            <h3>Our reading</h3>
+            <p>${esc(t.reading)}</p>
+            <h3>Target area</h3>
+            <p>${esc(t.target)}</p>
+            <h3>In the lantern</h3>
+            <ul>${t.lantern.map(l => `<li>${esc(l)}</li>`).join("")}</ul>
+          </div>
           <nav class="term-nav" aria-label="Move between phrases">
             <a href="#prompt">Back to the prompt</a>
-            ${next ? `<a href="#t-${next.id}">Next: ${esc(next.phrase.replace(/,$/, ""))}</a>` : ""}
+            ${next ? `<a href="#t-${next.id}">Next: ${esc(next.phrase.replace(/,$/, ""))}</a>` : `<a href="#target">Next: how we landed on our target area</a>`}
           </nav>
         </div>
       </div>
     </section>`;
   }).join("");
+
+  $$(".reveal").forEach(b => b.addEventListener("click", () => {
+    const open = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", String(!open));
+    b.textContent = open ? "Show where this led us" : "Hide where this led us";
+    document.getElementById(b.getAttribute("aria-controls")).hidden = open;
+  }));
+
+  /* ---------- What we walked in with: faces that open into thoughts ---------- */
+  if ($("#minds") && TEAM.length) {
+    $("#minds").innerHTML = TEAM.map((p, i) => {
+      const first = p.name.split(" ")[0];
+      return `<li class="mind" style="--c:${p.colour}">
+        <button class="face" type="button" aria-expanded="false" aria-controls="mind-${p.id}">${window.drawFigure(p, i, TEAM.length, { head: true })}<span class="face-name">${esc(first)}</span></button>
+        <div class="thought" id="mind-${p.id}"><p>${esc(first)} cared about</p><ul>${p.minds.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div>
+      </li>`;
+    }).join("");
+    $$(".mind .face").forEach(btn => btn.addEventListener("click", () => {
+      const li = btn.parentElement, open = !li.classList.contains("open");
+      $$(".mind.open").forEach(o => { o.classList.remove("open"); o.querySelector(".face").setAttribute("aria-expanded", "false"); });
+      if (open) { li.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+    }));
+  }
 
   /* ---------- Wires from each phrase to its box ---------- */
   const board = $("#board"), svg = $("#wires");
