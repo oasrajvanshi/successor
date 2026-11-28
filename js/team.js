@@ -11,7 +11,7 @@
     },
     {
       id: "oas", name: "Oas Rajvanshi", role: "Strategic designer",
-      bio: "MS Strategic Design & Management, Parsons School of Design. Six years before that as a business and design strategy manager taking B2B products to market in Europe and the Gulf, a consultancy project manager, a service designer and a creative researcher. Founder of CareGrid, a Parsons capstone venture building care infrastructure for families of neurodivergent children.",
+      bio: "MS Strategic Design & Management, Parsons. Six years in B2B strategy and service design across Europe and the Gulf. Founder of CareGrid.",
       from: "Delhi, India", now: "New York", link: "https://www.linkedin.com/in/oasrajvanshi",
       skin: "#C98E6B", hair: "long", glasses: false,
       jacket: null, top: "#1E1E1E", legs: "#E2B33C", shoes: "#6B3A22", wide: true, necklace: "#2E7D5B",
