@@ -148,12 +148,10 @@
 
     // phase 2: one black line straight down the centre, through every gap between sections, to the how-might-we
     const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2B2B29";
-    const segs = [[[W / 2, C1[1]], [W / 2, k0.bottom]]];
-    const hmw = R($("#hmw"));
-    $$(".knot").slice(1).map(R).forEach((k, idx, all) => {
-      const end = idx === all.length - 1 ? hmw.top + 2 : k.bottom;
-      segs.push([[W / 2, k.top], [W / 2, end]]);
-    });
+    // leave breathing room where the line meets text and boxes
+    const pad = narrow ? 16 : 26;
+    const segs = [[[W / 2, C1[1]], [W / 2, k0.bottom - pad]]];
+    $$(".knot").slice(1).map(R).forEach(k => segs.push([[W / 2, k.top + pad], [W / 2, k.bottom - pad]]));
 
     const H = J.height;
     jsvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
