@@ -11,8 +11,8 @@
     },
     {
       id: "oas", name: "Oas Rajvanshi", role: "Strategic designer",
-      bio: "MS Strategic Design & Management, Parsons School of Design. Six years in business and design strategy, service design and research.",
-      from: "Jaipur, India", now: "New York", link: "https://www.linkedin.com/in/oasrajvanshi",
+      bio: "MS Strategic Design & Management, Parsons School of Design. Six years before that as a business and design strategy manager taking B2B products to market in Europe and the Gulf, a consultancy project manager, a service designer and a creative researcher. Founder of CareGrid, a Parsons capstone venture building care infrastructure for families of neurodivergent children.",
+      from: "Delhi, India", now: "New York", link: "https://www.linkedin.com/in/oasrajvanshi",
       skin: "#C98E6B", hair: "long", glasses: false,
       jacket: null, top: "#1E1E1E", legs: "#E2B33C", shoes: "#6B3A22", wide: true, necklace: "#2E7D5B",
       colour: "var(--mustard)"
@@ -80,12 +80,12 @@
     if (p.hair === "long") s += `<path d="M80 96 Q80 52 110 52 Q140 52 140 96 Q136 72 112 66 Q114 76 104 82 Q92 86 80 96Z" fill="${hairC}"/>`;
     if (p.hair === "short") s += `<path d="M80 90 Q76 48 110 50 Q144 48 140 90 Q138 70 128 66 Q110 62 92 66 Q82 70 80 90Z" fill="${hairC}"/>`;
     if (p.hair === "wavy") s += `<path d="M80 92 Q74 64 86 56 Q90 44 104 48 Q114 40 126 48 Q140 48 140 62 Q146 74 140 92 Q136 72 124 70 Q112 74 100 68 Q88 72 80 92Z" fill="${hairC}"/>`;
-    if (p.beard) s += `<path d="M82 98 Q84 128 110 130 Q136 128 138 98 Q132 116 110 117 Q88 116 82 98Z M98 110 Q110 104 122 110 Q110 112 98 110Z" fill="${hairC}"/>`;
+    if (p.beard) s += `<path d="M99 106 Q110 101 121 106 Q110 108 99 106Z M104 119 Q110 117 116 119 L114 125 Q110 127 106 125Z" fill="${hairC}" opacity=".85"/>`;
 
     // face: kept minimal, in the flat style of the references
     s += `<circle cx="99" cy="92" r="2.6" fill="#241914"/><circle cx="121" cy="92" r="2.6" fill="#241914"/>`;
     s += `<circle cx="92" cy="104" r="6" fill="#E77F7F" opacity=".35"/><circle cx="128" cy="104" r="6" fill="#E77F7F" opacity=".35"/>`;
-    s += `<path d="M101 108 Q110 ${p.beard ? 114 : 116} 119 108" fill="none" stroke="#241914" stroke-width="2.4" stroke-linecap="round"/>`;
+    s += `<path d="M101 109 Q110 ${p.beard ? 115 : 116} 119 109" fill="none" stroke="#241914" stroke-width="2.4" stroke-linecap="round"/>`;
     if (p.glasses) s += `<g fill="none" stroke="#241914" stroke-width="2.4"><circle cx="99" cy="92" r="9"/><circle cx="121" cy="92" r="9"/><path d="M108 92 L112 92"/></g>`;
 
     return `<svg class="figure" viewBox="0 0 220 460" role="img" aria-label="Illustration of ${p.name}">${s}</svg>`;

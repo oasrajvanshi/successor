@@ -157,6 +157,11 @@
     sp.querySelectorAll(".seg").forEach(p => p.style.setProperty("--len", Math.ceil(p.getTotalLength())));
   })();
 
+  // always open at the top; only the button (or a link) takes you down to the prompt
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo(0, 0);
+
   draw(); drawThread();
   window.addEventListener("resize", () => { draw(); drawThread(); });
   if (document.fonts) document.fonts.ready.then(() => { draw(); drawThread(); });
