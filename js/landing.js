@@ -28,7 +28,7 @@
       <p class="role">${esc(p.role)}</p>
       <p class="bio">${esc(p.bio)}</p>
       <p class="where">From <b>${esc(p.from)}</b>, now in <b>${esc(p.now)}</b></p>
-      <a href="${p.link}">LinkedIn</a>
+      <a href="${p.link}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
     </li>`).join("");
 
   function drawThread() {
