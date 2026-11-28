@@ -1,0 +1,223 @@
+/* Prompt page: heads, the prompt read twice, and one thread that runs from our heads to the how-might-we. */
+(function () {
+  const T = window.TERMS, TEAM = window.TEAM || [];
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const byId = Object.fromEntries(T.map(t => [t.id, t]));
+
+  // one colour per phrase; [colour, text colour on it, darker text colour for headings]
+  const COLOURS = {
+    "robotics": ["var(--cobalt)", "#fff"],
+    "longer-lives": ["var(--tomato)", "#fff"],
+    "strengthening": ["var(--mustard)", "#2B2B29", "#A87508"],
+    "relationships": ["var(--teal)", "#fff"],
+    "simple": ["var(--green)", "#fff"],
+    "affordable": ["var(--pink)", "#2B2B29", "#C0406F"],
+    "every-stage": ["var(--orange)", "#2B2B29", "#B9520E"]
+  };
+  // box labels: first a neutral reading of the brief, then the same phrase read for our group
+  const LABELS = {
+    read: {
+      "robotics": "Present in the room", "longer-lives": "More years of care", "strengthening": "People stay at the centre",
+      "relationships": "Care is shared", "simple": "Easy the first time", "affordable": "Within reach of families",
+      "every-stage": "Transitions are hardest"
+    },
+    ours: {
+      "robotics": "Help in the moment of care", "longer-lives": "Two lifespans", "strengthening": "Transfer of confidence",
+      "relationships": "Circle of care", "simple": "Easy for a tired parent", "affordable": "Fits a reduced income",
+      "every-stage": "The cliff at 21"
+    }
+  };
+  const AREAS = { "robotics": "b1", "longer-lives": "b2", "strengthening": "b3", "relationships": "b4", "simple": "b5", "affordable": "b6", "every-stage": "b7" };
+  const paint = (el, id) => { const c = COLOURS[id]; if (c) { el.style.setProperty("--c", c[0]); el.style.setProperty("--on", c[1]); } };
+
+  /* ---------- Heads that open into two ideas ---------- */
+  const minds = $("#minds");
+  if (minds && TEAM.length) {
+    minds.innerHTML = TEAM.map((p, i) => {
+      const first = p.name.split(" ")[0];
+      return `<li class="mind" style="--c:${p.colour};--on:${p.on || "#fff"}">
+        <button class="face" type="button" aria-expanded="false" aria-describedby="mind-${p.id}">${window.drawFigure(p, i, TEAM.length, { head: true })}<span class="face-name">${esc(first)}</span></button>
+        <ul class="ideas" id="mind-${p.id}" aria-label="What ${esc(first)} walked in with">${p.minds.map(m => `<li>${esc(m)}</li>`).join("")}</ul>
+      </li>`;
+    }).join("");
+    $$(".mind .face").forEach(btn => btn.addEventListener("click", () => {
+      const li = btn.parentElement, open = !li.classList.contains("open");
+      $$(".mind.open").forEach(o => { o.classList.remove("open"); o.querySelector(".face").setAttribute("aria-expanded", "false"); });
+      if (open) { li.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+    }));
+  }
+
+  /* ---------- The prompt, built twice ---------- */
+  function boardHTML(variant) {
+    const read = variant === "read";
+    const phrase = (id, text, red) => read
+      ? `<a class="term${red ? " red" : ""}" data-term="${id}" href="#d-${id}">${text}</a>`
+      : `<span class="term${red ? " red" : ""}" data-term="${id}" tabindex="0">${text}</span>`;
+    const boxes = T.map(t => read
+      ? `<a class="box" data-term="${t.id}" href="#d-${t.id}" style="grid-area:${AREAS[t.id]}">${esc(LABELS.read[t.id])}</a>`
+      : `<span class="box" data-term="${t.id}" style="grid-area:${AREAS[t.id]}">${esc(LABELS.ours[t.id])}</span>`).join("");
+    return `<svg class="wires" aria-hidden="true"></svg>
+      <span class="sticker">${read ? "Stanford’s prompt" : "Read for our group"}</span>
+      ${boxes}
+      <blockquote class="prompt">
+        <p>How can ${phrase("robotics", "robotics")} support ${phrase("longer-lives", "longer lives", 1)} while ${phrase("strengthening", "strengthening, rather than replacing,", 1)} the ${phrase("relationships", "relationships and communities")} that make those lives worth living?</p>
+        <p class="second">And how can ${phrase("simple", "simple")}, ${phrase("affordable", "affordable", 1)}, and socially supportive robotics solutions help people thrive at ${phrase("every-stage", "every stage of life", 1)}?</p>
+        ${read ? `<footer>Stanford Center on Longevity, 2026–27 Design Challenge: Human-Centered Robotics for Longevity. <a href="https://longevity.stanford.edu/design-challenge/" target="_blank" rel="noopener noreferrer">Read the brief</a></footer>` : ""}
+      </blockquote>`;
+  }
+  $$(".board").forEach(b => {
+    b.innerHTML = boardHTML(b.dataset.variant);
+    $$("[data-term]", b).forEach(el => paint(el, el.dataset.term));
+    $$(".term, .box", b).forEach(el => {
+      const on = v => { $$(`[data-term="${el.dataset.term}"]`, b).forEach(x => x.classList.toggle("on", v)); $(".wires", b).classList.toggle("dim", v); };
+      ["mouseenter", "focus"].forEach(ev => el.addEventListener(ev, () => on(true)));
+      ["mouseleave", "blur"].forEach(ev => el.addEventListener(ev, () => on(false)));
+    });
+  });
+
+  /* ---------- What we deduced ---------- */
+  const grid = $("#deduce-grid");
+  if (grid) grid.innerHTML = T.map(t => {
+    const c = COLOURS[t.id];
+    return `<li class="deduce" id="d-${t.id}" style="--c:${c[0]};--on:${c[1]};--ct:${c[2] || c[0]}">
+      <h3>${esc(t.phrase.replace(/,$/, ""))}</h3>
+      <span class="pill">${esc(LABELS.read[t.id])}</span>
+      <p>${esc(t.general)}</p>
+    </li>`;
+  }).join("");
+
+  /* ---------- Wires from each phrase to its box, per board ---------- */
+  const NS = "http://www.w3.org/2000/svg";
+  function drawWires(board) {
+    const svg = $(".wires", board); svg.innerHTML = "";
+    if (getComputedStyle(svg).display === "none") return;
+    const b = board.getBoundingClientRect();
+    const rel = r => ({ l: r.left - b.left, t: r.top - b.top, r: r.right - b.left, bt: r.bottom - b.top, cx: (r.left + r.right) / 2 - b.left, cy: (r.top + r.bottom) / 2 - b.top });
+    const add = (d, id, thin) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("class", "wire" + (thin ? " thin" : "")); if (COLOURS[id]) p.style.setProperty("--c", COLOURS[id][0]); p.dataset.term = id; svg.appendChild(p); };
+    const st = rel($(".sticker", board).getBoundingClientRect()), pr = rel($(".prompt p", board).getBoundingClientRect());
+    add(`M${st.r + 4} ${st.cy} C${st.r + 60} ${st.cy}, ${pr.cx - 40} ${pr.t - 40}, ${pr.cx - 10} ${pr.t - 6}`, "sticker", true);
+    $$(".box", board).forEach(box => {
+      const id = box.dataset.term, term = $(`.term[data-term="${id}"]`, board); if (!term) return;
+      const bx = rel(box.getBoundingClientRect());
+      const tr = [...term.getClientRects()].map(rel).sort((a, c) => Math.hypot(a.cx - bx.cx, a.cy - bx.cy) - Math.hypot(c.cx - bx.cx, c.cy - bx.cy))[0];
+      let sx, sy, ex, ey, c1, c2;
+      if (bx.bt < tr.t - 30) { sx = tr.cx; sy = tr.t - 2; ex = bx.cx; ey = bx.bt + 4; c1 = [sx, sy - 50]; c2 = [ex, ey + 50]; }
+      else if (bx.t > tr.bt + 80) { sx = tr.cx; sy = tr.bt + 4; ex = bx.cx; ey = bx.t - 4; c1 = [sx, sy + 60]; c2 = [ex, ey - 60]; }
+      else if (bx.r < tr.l) { sx = tr.l - 4; sy = tr.cy; ex = bx.r + 4; ey = bx.cy; c1 = [sx - 40, sy]; c2 = [ex + 40, ey]; }
+      else { sx = tr.r + 4; sy = tr.cy; ex = bx.l - 4; ey = bx.cy; c1 = [sx + 40, sy]; c2 = [ex - 40, ey]; }
+      add(`M${sx} ${sy} C${c1[0]} ${c1[1]}, ${c2[0]} ${c2[1]}, ${ex} ${ey}`, id);
+    });
+  }
+
+  /* ---------- One thread, from our heads to the how-might-we ---------- */
+  const journey = $("#journey"), jsvg = $("#journey-svg");
+  let threads = [];   // [{el, len, cum: [[len, maxY]...]}]
+
+  const cubic = (p0, p1, p2, p3, n = 36) => {
+    const out = [];
+    for (let k = 1; k <= n; k++) {
+      const t = k / n, u = 1 - t;
+      out.push([u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
+                u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]);
+    }
+    return out;
+  };
+
+  function drawJourney() {
+    if (!journey || !jsvg) return;
+    const J = journey.getBoundingClientRect(), W = J.width;
+    const R = el => { const r = el.getBoundingClientRect(); return { top: r.top - J.top, bottom: r.bottom - J.top, left: r.left - J.left, right: r.right - J.left, h: r.height, w: r.width }; };
+    const narrow = W < 700, g = narrow ? 12 : 26, gap = narrow ? 3.6 : 6.5, sw = narrow ? 2.6 : 4.2;
+    const heads = $$(".mind .bust").map(R);
+    const k0 = R($("#knot-0"));
+    const C1 = [W / 2, k0.top + k0.h * 0.42];
+    const R0 = Math.min(W * 0.36, 210, k0.h * 0.42);
+    const turns = 1.35;
+
+    // phase 1: four separate threads spiral in from the heads
+    const starts = heads.map(h => [h.left + h.w / 2, h.bottom + 34]);
+    const phase1 = starts.map(S => {
+      const th0 = Math.atan2(S[1] - C1[1], S[0] - C1[0]);
+      const P0 = [C1[0] + R0 * Math.cos(th0), C1[1] + R0 * Math.sin(th0)];
+      const Tg = [-Math.sin(th0), Math.cos(th0)], k1 = Math.max(40, (P0[1] - S[1]) * 0.6), k2 = R0 * 0.55;
+      const pts = [S, ...cubic(S, [S[0], S[1] + k1], [P0[0] - Tg[0] * k2, P0[1] - Tg[1] * k2], P0)];
+      for (let k = 1; k <= 110; k++) {
+        const t = k / 110, th = th0 + t * turns * 2 * Math.PI, r = R0 * (1 - t) + 4 * t;
+        pts.push([C1[0] + r * Math.cos(th), C1[1] + r * Math.sin(th)]);
+      }
+      return pts;
+    });
+
+    // phase 2: one bundle down the page, a loop at every knot, landing on the how-might-we
+    let cur = [C1[0], C1[1]];
+    const center = [cur];
+    const go = pts => { center.push(...pts); cur = center[center.length - 1]; };
+    go(cubic(cur, [cur[0], k0.bottom - 20], [g, k0.bottom - 40], [g, k0.bottom + 30]));
+    const knots = $$(".knot").slice(1).map(R);
+    const hmw = R($("#hmw"));
+    knots.forEach((k, idx) => {
+      const last = idx === knots.length - 1;
+      if (last) {
+        // swing in from the gutter and land on the top edge of the how-might-we box
+        const end = [W / 2, hmw.top + 2];
+        go([[g, k.top]]);
+        go(cubic(cur, [g, k.top + k.h * 0.55], [end[0], end[1] - k.h * 0.5], end, 48));
+        return;
+      }
+      const r = Math.min(narrow ? 34 : 56, k.h * 0.32), cy = k.top + k.h / 2, cx = W / 2;
+      go([[g, k.top - 8]]);
+      go(cubic(cur, [g, cy - r * 1.4], [cx - r * 2.2, cy + r * 0.2], [cx - r, cy], 40));
+      for (let s = 1; s <= 90; s++) { const a = Math.PI + (s / 90) * 2 * Math.PI; go([[cx + r * Math.cos(a), cy + r * Math.sin(a)]]); }
+      go(cubic(cur, [cx - r * 1.2, cy + r * 1.6], [g, k.bottom - r], [g, k.bottom + 8], 40));
+    });
+
+    // offset the bundle into four parallel threads
+    const offset = (pts, o) => pts.map((p, i) => {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+      let tx = b[0] - a[0], ty = b[1] - a[1]; const L = Math.hypot(tx, ty) || 1; tx /= L; ty /= L;
+      return [p[0] - ty * o, p[1] + tx * o];
+    });
+    const H = J.height;
+    jsvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    jsvg.style.height = H + "px";
+    jsvg.innerHTML = "";
+    threads = TEAM.map((p, i) => {
+      const pts = [...phase1[i], ...offset(center, (i - 1.5) * gap)];
+      const el = document.createElementNS(NS, "path");
+      el.setAttribute("d", "M" + pts.map(q => q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" L"));
+      el.style.stroke = p.colour; el.style.strokeWidth = sw;
+      jsvg.appendChild(el);
+      // cumulative length and the furthest point down reached so far, for scroll drawing
+      const cum = []; let len = 0, maxY = -1e9;
+      pts.forEach((q, k) => { if (k) len += Math.hypot(q[0] - pts[k - 1][0], q[1] - pts[k - 1][1]); maxY = Math.max(maxY, q[1]); cum.push([len, maxY]); });
+      el.style.strokeDasharray = len;
+      return { el, len, cum };
+    });
+    onScroll();
+  }
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function onScroll() {
+    if (!threads.length) return;
+    const J = journey.getBoundingClientRect();
+    const reach = window.innerHeight * 0.72 - J.top;   // how far down the page the thread has grown
+    threads.forEach(t => {
+      let drawn = t.len;
+      if (!reduce) {
+        let lo = 0, hi = t.cum.length - 1;
+        if (t.cum[hi][1] > reach) { while (lo < hi) { const m = (lo + hi) >> 1; if (t.cum[m][1] >= reach) hi = m; else lo = m + 1; } drawn = t.cum[lo][0]; }
+      }
+      t.el.style.strokeDashoffset = (t.len - drawn).toFixed(1);
+    });
+  }
+
+  function redraw() { $$(".board").forEach(drawWires); drawJourney(); }
+  redraw();
+  let raf = 0;
+  window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); }, { passive: true });
+  window.addEventListener("resize", redraw);
+  if (document.fonts) document.fonts.ready.then(redraw);
+  window.addEventListener("load", redraw);
+})();
