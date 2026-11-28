@@ -89,12 +89,12 @@ window.COMIC = {
         { img: "p13", alt: "Alex sits calmly with a towel round his shoulders while Sam waits nearby.",
           overlays: [
             { kind: "voice", who: "Linda’s voice", text: "If he hums low, give him a minute.", x: 50, y: 4, w: 44, tail: "bl" },
-            { kind: "feature", text: "Amber light: a person stays", x: 56, y: 30 }
+            { kind: "feature", text: "Amber light: a person stays", x: 44, y: 62 }
           ],
           after: ["Sam waits. Alex settles."] },
         { img: "p14", square: true, alt: "In hospital, Linda cries with relief at a photo of her sons on her phone.",
           before: ["In hospital, a photo arrives."],
-          overlays: [ { kind: "text", who: "Sam", text: "We did it, Mum.", x: 56, y: 14, w: 36 } ] }
+          overlays: [ { kind: "text", who: "Sam", text: "We did it, Mum.", photo: "img/comic/p14-photo.webp", photoAlt: "Sam’s photo: Alex and Sam together in the bathroom, calm.", x: 58, y: 6, w: 38 } ] }
       ]
     },
     {

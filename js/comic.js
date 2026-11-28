@@ -13,7 +13,8 @@
     const style = `left:${o.x}%;top:${o.y}%;${o.w ? `width:${o.w}%;` : ""}`;
     if (o.kind === "feature") return `<span class="ov feature" style="${style}">${esc(o.text)}</span>`;
     const who = o.who ? `<span class="who">${esc(o.who)}</span>` : "";
-    return `<span class="ov ${o.kind}${o.tail ? " tail-" + o.tail : ""}" style="${style}">${who}${esc(o.text)}</span>`;
+    const photo = o.photo ? `<img class="msg-photo" src="${o.photo}" alt="${esc(o.photoAlt || "")}">` : "";
+    return `<span class="ov ${o.kind}${o.tail ? " tail-" + o.tail : ""}" style="${style}">${who}${photo}${esc(o.text)}</span>`;
   };
   const caps = (list, quote) => (list || []).map(t => `<p class="cap${quote ? " quote" : ""}">${esc(t)}</p>`).join("");
 
