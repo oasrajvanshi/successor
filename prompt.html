@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Let’s dismantle the prompt: Team Timbits, The Successor</title>
+  <meta name="description" content="How we read Stanford's 2026–27 Longevity Design Challenge prompt, phrase by phrase, and the target area each phrase led us to.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%227%22 y=%226%22 width=%2210%22 height=%2216%22 rx=%224%22 fill=%22%23B3211E%22/%3E%3C/svg%3E">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Team Timbits</a></nav>
+  <section class="hero" id="prompt-section" aria-labelledby="dismantle">
+    <div class="hero-left">
+      <h1 class="dismantle" id="dismantle"><span class="grey">Let’s</span> <span class="grey">dismantle the</span> <span class="red">prompt!</span></h1>
+      <p class="tagline">Finding the hidden apparents!</p>
+      <svg class="spiral" id="spiral" viewBox="-160 -160 320 320" role="img" aria-label="A spiral of colour winding around the lantern"></svg>
+    </div>
+
+    <aside class="keywords" aria-label="Keywords">
+      <p class="kw-title">KEYWORDS</p>
+      <ul>
+        <li><a href="#t-longer-lives">Two lifespans</a></li>
+        <li><a href="#t-strengthening">Transfer of confidence</a></li>
+        <li><a href="#t-relationships">Circle of care</a></li>
+      </ul>
+    </aside>
+
+    <div class="board" id="board">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+
+      <span class="sticker" id="sticker">Stanford's prompt</span>
+
+      <a class="box" data-term="robotics" href="#t-robotics" style="grid-area: b1">Sense, decide, act</a>
+      <a class="box" data-term="longer-lives" href="#t-longer-lives" style="grid-area: b2">Two lifespans</a>
+      <a class="box" data-term="relationships" href="#t-relationships" style="grid-area: b4">Circle of care</a>
+      <a class="box" data-term="strengthening" href="#t-strengthening" style="grid-area: b3">Transfer of confidence</a>
+      <a class="box" data-term="simple" href="#t-simple" style="grid-area: b5">No screen, one touch</a>
+      <a class="box" data-term="affordable" href="#t-affordable" style="grid-area: b6">Under $300, no subscription</a>
+      <a class="box" data-term="every-stage" href="#t-every-stage" style="grid-area: b7">The cliff at 21</a>
+
+      <blockquote class="prompt" id="prompt">
+        <p>How can <a class="term" data-term="robotics" href="#t-robotics">robotics</a> support <a class="term red" data-term="longer-lives" href="#t-longer-lives">longer lives</a> while <a class="term red" data-term="strengthening" href="#t-strengthening">strengthening, rather than replacing,</a> the <a class="term" data-term="relationships" href="#t-relationships">relationships and communities</a> that make those lives worth living?</p>
+        <p class="second">And how can <a class="term" data-term="simple" href="#t-simple">simple</a>, <a class="term red" data-term="affordable" href="#t-affordable">affordable</a>, and socially supportive robotics solutions help people thrive at <a class="term red" data-term="every-stage" href="#t-every-stage">every stage of life</a>?</p>
+        <footer>Stanford Center on Longevity, 2026–27 Design Challenge: Human-Centered Robotics for Longevity. <a href="https://longevity.stanford.edu/design-challenge/">Read the brief</a></footer>
+      </blockquote>
+    </div>
+
+    <p class="hint">Select an underlined phrase or a box to see how we read it.</p>
+  </section>
+
+  <main id="terms"></main>
+
+  <footer class="site-footer">
+    <p>The Successor, by Team Timbits: an entry to the Stanford Center on Longevity Design Challenge, 2026–27. <a href="story.html">The story so far (version 1)</a></p>
+  </footer>
+
+  <script src="js/terms.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

@@ -20,6 +20,8 @@
 
   /* ---------- Team Timbits: figures, cards, and the thread through their hands ---------- */
   const TEAM = window.TEAM || [];
+  const onTeam = !!$("#figures"), onPrompt = !!$("#board");
+  if (onTeam) {
   $("#figures").innerHTML = TEAM.map((p, i) => window.drawFigure(p, i, TEAM.length)).join("");
   $("#cards").innerHTML = TEAM.map(p => `<li class="card" style="--c:${p.colour}">
       <h2>${esc(p.name)}</h2>
@@ -48,7 +50,10 @@
     if (a && b) { L.style.left = ((a[0] + b[0]) / 2) + "px"; L.style.top = ((a[1] + b[1]) / 2 - 6) + "px"; }
   }
 
+  }
+
   /* ---------- Build one section per term ---------- */
+  if (onPrompt) {
   $("#terms").innerHTML = T.map((t, i) => {
     const next = T[i + 1];
     const c = COLOURS[t.id] || ["var(--red)", "#fff"];
@@ -157,12 +162,10 @@
     sp.querySelectorAll(".seg").forEach(p => p.style.setProperty("--len", Math.ceil(p.getTotalLength())));
   })();
 
-  // always open at the top; only the button (or a link) takes you down to the prompt
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  window.scrollTo(0, 0);
+  }
 
-  draw(); drawThread();
-  window.addEventListener("resize", () => { draw(); drawThread(); });
-  if (document.fonts) document.fonts.ready.then(() => { draw(); drawThread(); });
+  const redraw = () => { if (onPrompt) draw(); if (onTeam) drawThread(); };
+  redraw();
+  window.addEventListener("resize", redraw);
+  if (document.fonts) document.fonts.ready.then(redraw);
 })();
