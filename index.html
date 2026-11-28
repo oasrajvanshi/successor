@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Successor: dismantling the prompt</title>
+  <title>Team Timbits: The Successor, our Stanford Design Challenge submission</title>
   <meta name="description" content="How we read Stanford's 2026–27 Longevity Design Challenge prompt, phrase by phrase, and the target area each phrase led us to.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +14,30 @@
 <body>
   <a class="skip" href="#prompt">Skip to the prompt</a>
 
-  <header class="hero" id="top">
+  <header class="intro" id="top">
+    <h1><span class="hi">Hi, we are</span> <span class="team">Team Timbits.</span></h1>
+    <p class="intro-sub">And this is our submission to the Stanford Center on Longevity Design Challenge 2026–27: Human-Centered Robotics for Longevity.</p>
+
+    <div class="chain" id="chain">
+      <svg class="thread" id="thread" aria-hidden="true"></svg>
+      <div class="figures" id="figures"></div>
+      <svg class="passed-lantern" id="passed-lantern" viewBox="-30 -50 60 100" aria-hidden="true">
+        <circle class="lantern-glow" r="30" fill="var(--mustard)" opacity=".3"/>
+        <path d="M-6 -36 Q0 -48 6 -36" fill="none" stroke="#2B2B29" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="-13" y="-36" width="26" height="44" rx="10" fill="#2B2B29"/>
+        <rect x="-8" y="-27" width="16" height="23" rx="6" fill="var(--mustard)"/>
+      </svg>
+    </div>
+
+    <ul class="cards" id="cards"></ul>
+
+    <p class="intro-note">Two strategic designers in New York and two Rotman MBAs in Toronto. We first came together at the 2026 Rotman Design Challenge as Hold my Timbits, and won it.</p>
+    <a class="start" href="#prompt-section">Start with the prompt</a>
+  </header>
+
+  <section class="hero" id="prompt-section" aria-labelledby="dismantle">
     <div class="hero-left">
-      <h1><span class="grey">Let’s</span> <span class="grey">dismantle the</span> <span class="red">prompt!</span></h1>
+      <h2 class="dismantle" id="dismantle"><span class="grey">Let’s</span> <span class="grey">dismantle the</span> <span class="red">prompt!</span></h2>
       <p class="tagline">Finding the hidden apparents!</p>
       <svg class="spiral" id="spiral" viewBox="-160 -160 320 320" role="img" aria-label="A spiral of colour winding around the lantern"></svg>
     </div>
@@ -51,15 +72,16 @@
     </div>
 
     <p class="hint">Select an underlined phrase or a box to see how we read it.</p>
-  </header>
+  </section>
 
   <main id="terms"></main>
 
   <footer class="site-footer">
-    <p>The Successor: an entry to the Stanford Center on Longevity Design Challenge, 2026–27. <a href="story.html">The story so far (version 1)</a></p>
+    <p>The Successor, by Team Timbits: an entry to the Stanford Center on Longevity Design Challenge, 2026–27. <a href="story.html">The story so far (version 1)</a></p>
   </footer>
 
   <script src="js/terms.js"></script>
+  <script src="js/team.js"></script>
   <script src="js/landing.js"></script>
 </body>
 </html>

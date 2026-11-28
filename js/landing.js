@@ -18,6 +18,36 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
+  /* ---------- Team Timbits: figures, cards, and the thread through their hands ---------- */
+  const TEAM = window.TEAM || [];
+  $("#figures").innerHTML = TEAM.map((p, i) => window.drawFigure(p, i, TEAM.length)).join("");
+  $("#cards").innerHTML = TEAM.map(p => `<li class="card" style="--c:${p.colour}">
+      <h2>${esc(p.name)}</h2>
+      <p class="role">${esc(p.role)}</p>
+      <p class="bio">${esc(p.bio)}</p>
+      <p class="where">From <b>${esc(p.from)}</b>, now in <b>${esc(p.now)}</b></p>
+      <a href="${p.link}">LinkedIn</a>
+    </li>`).join("");
+
+  function drawThread() {
+    const chain = $("#chain"), th = $("#thread"), c = chain.getBoundingClientRect();
+    const pts = $$("#figures .hand").filter(h => !h.classList.contains("wave")).map(h => {
+      const r = h.getBoundingClientRect(); return [r.left + r.width / 2 - c.left, r.top + r.height / 2 - c.top];
+    }).sort((a, b) => a[0] - b[0]);
+    if (!pts.length) return;
+    const far = Math.max(window.innerWidth, 1400);
+    const all = [[pts[0][0] - far, pts[0][1] + 60], [pts[0][0] - 120, pts[0][1] - 30], ...pts, [pts[pts.length - 1][0] + 120, pts[pts.length - 1][1] + 40], [pts[pts.length - 1][0] + far, pts[pts.length - 1][1] - 50]];
+    let d = `M${all[0][0]} ${all[0][1]}`;
+    for (let k = 1; k < all.length; k++) {
+      const [x0, y0] = all[k - 1], [x1, y1] = all[k], mx = (x0 + x1) / 2, dip = (k % 2 ? 26 : -18);
+      d += ` Q${mx} ${(y0 + y1) / 2 + dip} ${x1} ${y1}`;
+    }
+    th.innerHTML = `<path d="${d}"/>`;
+    // the lantern hangs from the hands joined in the middle
+    const mid = Math.floor(pts.length / 2), a = pts[mid - 1], b = pts[mid], L = $("#passed-lantern");
+    if (a && b) { L.style.left = ((a[0] + b[0]) / 2) + "px"; L.style.top = ((a[1] + b[1]) / 2 - 6) + "px"; }
+  }
+
   /* ---------- Build one section per term ---------- */
   $("#terms").innerHTML = T.map((t, i) => {
     const next = T[i + 1];
@@ -127,7 +157,7 @@
     sp.querySelectorAll(".seg").forEach(p => p.style.setProperty("--len", Math.ceil(p.getTotalLength())));
   })();
 
-  draw();
-  window.addEventListener("resize", draw);
-  if (document.fonts) document.fonts.ready.then(draw);
+  draw(); drawThread();
+  window.addEventListener("resize", () => { draw(); drawThread(); });
+  if (document.fonts) document.fonts.ready.then(() => { draw(); drawThread(); });
 })();
