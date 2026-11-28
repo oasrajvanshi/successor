@@ -52,12 +52,8 @@
   /* ---------- The prompt, built twice ---------- */
   function boardHTML(variant) {
     const read = variant === "read";
-    const phrase = (id, text, red) => read
-      ? `<a class="term${red ? " red" : ""}" data-term="${id}" href="#d-${id}">${text}</a>`
-      : `<span class="term${red ? " red" : ""}" data-term="${id}" tabindex="0">${text}</span>`;
-    const boxes = T.map(t => read
-      ? `<a class="box" data-term="${t.id}" href="#d-${t.id}" style="grid-area:${AREAS[t.id]}">${esc(LABELS.read[t.id])}</a>`
-      : `<span class="box" data-term="${t.id}" style="grid-area:${AREAS[t.id]}">${esc(LABELS.ours[t.id])}</span>`).join("");
+    const phrase = (id, text, red) => `<span class="term${red ? " red" : ""}" data-term="${id}" tabindex="0">${text}</span>`;
+    const boxes = T.map(t => `<span class="box" data-term="${t.id}" style="grid-area:${AREAS[t.id]}">${esc(LABELS[variant][t.id])}</span>`).join("");
     return `<svg class="wires" aria-hidden="true"></svg>
       <span class="sticker">${read ? "Stanford’s prompt" : "Read for our group"}</span>
       ${boxes}
@@ -150,51 +146,33 @@
       return pts;
     });
 
-    // phase 2: one bundle down the page, a loop at every knot, landing on the how-might-we
-    let cur = [C1[0], C1[1]];
-    const center = [cur];
-    const go = pts => { center.push(...pts); cur = center[center.length - 1]; };
-    go(cubic(cur, [cur[0], k0.bottom - 20], [g, k0.bottom - 40], [g, k0.bottom + 30]));
-    const knots = $$(".knot").slice(1).map(R);
+    // phase 2: one black line straight down the centre, through every gap between sections, to the how-might-we
+    const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2B2B29";
+    const segs = [[[W / 2, C1[1]], [W / 2, k0.bottom]]];
     const hmw = R($("#hmw"));
-    knots.forEach((k, idx) => {
-      const last = idx === knots.length - 1;
-      if (last) {
-        // swing in from the gutter and land on the top edge of the how-might-we box
-        const end = [W / 2, hmw.top + 2];
-        go([[g, k.top]]);
-        go(cubic(cur, [g, k.top + k.h * 0.55], [end[0], end[1] - k.h * 0.5], end, 48));
-        return;
-      }
-      const r = Math.min(narrow ? 34 : 56, k.h * 0.32), cy = k.top + k.h / 2, cx = W / 2;
-      go([[g, k.top - 8]]);
-      go(cubic(cur, [g, cy - r * 1.4], [cx - r * 2.2, cy + r * 0.2], [cx - r, cy], 40));
-      for (let s = 1; s <= 90; s++) { const a = Math.PI + (s / 90) * 2 * Math.PI; go([[cx + r * Math.cos(a), cy + r * Math.sin(a)]]); }
-      go(cubic(cur, [cx - r * 1.2, cy + r * 1.6], [g, k.bottom - r], [g, k.bottom + 8], 40));
+    $$(".knot").slice(1).map(R).forEach((k, idx, all) => {
+      const end = idx === all.length - 1 ? hmw.top + 2 : k.bottom;
+      segs.push([[W / 2, k.top], [W / 2, end]]);
     });
 
-    // offset the bundle into four parallel threads
-    const offset = (pts, o) => pts.map((p, i) => {
-      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
-      let tx = b[0] - a[0], ty = b[1] - a[1]; const L = Math.hypot(tx, ty) || 1; tx /= L; ty /= L;
-      return [p[0] - ty * o, p[1] + tx * o];
-    });
     const H = J.height;
     jsvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     jsvg.style.height = H + "px";
     jsvg.innerHTML = "";
-    threads = TEAM.map((p, i) => {
-      const pts = [...phase1[i], ...offset(center, (i - 1.5) * gap)];
+    const make = (pts, colour, width) => {
       const el = document.createElementNS(NS, "path");
       el.setAttribute("d", "M" + pts.map(q => q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" L"));
-      el.style.stroke = p.colour; el.style.strokeWidth = sw;
+      el.style.stroke = colour; el.style.strokeWidth = width;
       jsvg.appendChild(el);
-      // cumulative length and the furthest point down reached so far, for scroll drawing
       const cum = []; let len = 0, maxY = -1e9;
       pts.forEach((q, k) => { if (k) len += Math.hypot(q[0] - pts[k - 1][0], q[1] - pts[k - 1][1]); maxY = Math.max(maxY, q[1]); cum.push([len, maxY]); });
       el.style.strokeDasharray = len;
       return { el, len, cum };
-    });
+    };
+    threads = [
+      ...TEAM.map((p, i) => make(phase1[i], p.colour, narrow ? 3 : 5)),
+      ...segs.map(s => make(s, ink, narrow ? 3 : 4))
+    ];
     onScroll();
   }
 

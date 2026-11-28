@@ -1,13 +1,13 @@
 /* Prompt page: the journey from our heads to the how-might-we */
 .journey { position: relative; }
 .journey-svg { position: absolute; top: 0; left: 0; width: 100%; z-index: 0; pointer-events: none; overflow: visible; }
-.journey-svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.journey-svg path { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .journey > section, .journey > .knot { position: relative; z-index: 1; }
 .minds { position: relative; z-index: 3; }
 
-.knot { height: clamp(150px, 16vw, 210px); }
+.knot { height: clamp(90px, 9vw, 130px); }
 .knot-first { height: clamp(300px, 34vw, 420px); }
-.knot-last { height: clamp(170px, 18vw, 230px); }
+.knot-last { height: clamp(90px, 9vw, 130px); }
 
 .hero { min-height: 0; padding-top: 1rem; padding-bottom: 1rem; }
 .hero .hint { margin-top: 1rem; }
@@ -29,7 +29,7 @@
 
 /* research facts */
 .facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem 1.25rem; }
-.facts li { background: var(--paper); border-left: 6px solid var(--c); padding: .2rem 0 .2rem 1rem; display: grid; align-content: start; gap: .45rem; }
+.facts li { background: var(--paper); border-left: 6px solid var(--ink); padding: .2rem 0 .2rem 1rem; display: grid; align-content: start; gap: .45rem; }
 .facts .num { font-family: var(--display); font-weight: 800; letter-spacing: -0.04em; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1; }
 .facts p { margin: 0; font-size: .98rem; line-height: 1.5; }
 .facts .src { font-size: .82rem; color: var(--teal); line-height: 1.35; }
@@ -38,12 +38,11 @@
 /* why this group */
 .reasons { list-style: none; counter-reset: r; padding: 0; margin: 2rem auto 0; max-width: 820px; display: grid; gap: 1rem; }
 .reasons li { counter-increment: r; display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; align-items: start; background: var(--paper); font-size: 1.08rem; line-height: 1.55; }
-.reasons li::before { content: counter(r); grid-row: span 2; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--c); color: #fff; font-family: var(--display); font-weight: 800; font-size: 1.3rem; }
+.reasons li::before { content: counter(r); grid-row: span 3; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--display); font-weight: 800; font-size: 1.3rem; }
 .reasons b { font-family: var(--display); font-weight: 700; display: block; font-size: 1.2rem; }
 
 /* the prompt, read for our group: boxes are not links */
-.realign .box { cursor: default; }
-.realign .term { cursor: default; }
+.board .box, .board .term { cursor: default; }
 
 /* how-might-we, where the thread lands */
 .hmw-section { padding: 0 clamp(1.25rem, 3vw, 2.75rem) clamp(4rem, 8vw, 6rem); text-align: center; }
@@ -55,3 +54,11 @@
 /* keep content clear of the thread running down the left gutter */
 .journey .hero { padding-left: clamp(2.5rem, 5vw, 4.75rem); }
 .journey .block, .journey .hmw-section, .journey .funnel { padding-left: clamp(2rem, 4vw, 2.75rem); }
+
+.reasons .src { display: block; font-size: .85rem; color: var(--teal); margin-top: .3rem; grid-column: 2; }
+.reasons .src::before { content: "Source: "; color: var(--ink-soft); }
+.funnel-steps li { padding: .85rem 1.4rem; }
+.funnel-steps li.target b { font-size: 1.15rem; line-height: 1.35; }
+/* the thread is a single centre line now; keep side padding normal */
+.journey .hero { padding-left: clamp(1.25rem, 3vw, 2.75rem); }
+.journey .block, .journey .hmw-section, .journey .funnel { padding-left: clamp(1.25rem, 3vw, 2.75rem); }
