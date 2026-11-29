@@ -28,8 +28,8 @@
 .deduce:target { outline: 3px solid var(--c); outline-offset: 6px; border-radius: 4px; }
 
 /* research facts */
-.facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem 1.25rem; }
-.facts li { background: var(--paper); border-left: 6px solid var(--ink); padding: .2rem 0 .2rem 1rem; display: grid; align-content: start; gap: .45rem; }
+.facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2.75rem clamp(2rem, 4vw, 3.5rem); }
+.facts li { background: var(--paper); border-left: 6px solid var(--ink); padding: .2rem 0 .2rem 1.4rem; display: grid; align-content: start; gap: .45rem; }
 .facts .num { font-family: var(--display); font-weight: 800; letter-spacing: -0.025em; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1; }
 .facts p { margin: 0; font-size: .98rem; line-height: 1.5; }
 .facts .src { font-size: .82rem; color: var(--teal); line-height: 1.35; }

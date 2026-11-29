@@ -2,33 +2,33 @@
 (function () {
   const TEAM = [
     {
-      id: "daryl", minds: ["Parents at the services cliff", "Carers’ health and savings"], name: "Daryl Patrick Ruiz", role: "Strategy and finance",
+      id: "daryl", uni: "Rotman School of Management, University of Toronto", minds: ["Who would pay for it?", "Where is the gap in the market?"], name: "Daryl Patrick Ruiz", role: "Strategy and finance",
       bio: "Manager, Strategic Initiatives at BMO. Rotman MBA ’28. Before that: Deloitte, Unilab and Unilever.",
-      from: "Manila, Philippines", now: "Toronto", link: "https://www.linkedin.com/in/dpruiz",
+      from: "Manila, Philippines", now: "Toronto, Canada", link: "https://www.linkedin.com/in/dpruiz",
       skin: "#C99572", hair: "short", glasses: true, beard: true,
       jacket: "#1F2A4A", top: "#BDB8AE", legs: "#1B2440", shoes: "#8A4B26", lanyard: true,
       outer: "wave", colour: "var(--cobalt)"
     },
     {
-      id: "oas", minds: ["Carers who feel alone", "Care others can pick up"], name: "Oas Rajvanshi", role: "Strategic designer",
+      id: "oas", uni: "Parsons School of Design, The New School", minds: ["Who gets left out of longer lives?", "Where do people need a hand every day?"], name: "Oas Rajvanshi", role: "Strategic designer",
       bio: "MS Strategic Design & Management, Parsons. Six years in B2B strategy and service design across Europe and the Gulf. Founder of CareGrid.",
-      from: "Delhi, India", now: "New York", link: "https://www.linkedin.com/in/oas-rajvanshi-028190179/",
+      from: "Delhi, India", now: "New York, USA", link: "https://www.linkedin.com/in/oas-rajvanshi-028190179/",
       skin: "#C98E6B", hair: "long", glasses: false,
       jacket: null, top: "#1E1E1E", legs: "#E2B33C", shoes: "#6B3A22", wide: true, necklace: "#2E7D5B",
       colour: "var(--mustard)", on: "#2B2B29"
     },
     {
-      id: "raaghavi", minds: ["Ageing with agency", "Tech that doesn’t watch you"], name: "Raaghavi Sivaneson", role: "Creative strategist and UX researcher",
+      id: "raaghavi", uni: "Parsons School of Design, The New School", minds: ["Ageing with independence", "Technology people trust"], name: "Raaghavi Sivaneson", role: "Creative strategist and UX researcher",
       bio: "MS Strategic Design & Management, Parsons. Co-founded the design consultancy Arcspazia; projects with Microsoft and the New York Public Library.",
-      from: "Sri Lanka", now: "New York", link: "https://www.linkedin.com/in/raaghavi-sivaneson",
+      from: "Sri Lanka", now: "New York, USA", link: "https://www.linkedin.com/in/raaghavi-sivaneson",
       skin: "#A8714E", hair: "long", glasses: true,
       jacket: "#5A3A2A", cord: true, top: "#1E1E1E", legs: "#1E1E1E", shoes: "#111", wide: true,
       colour: "var(--tomato)"
     },
     {
-      id: "harsha", minds: ["Can it be built?", "What will it cost?"], name: "Harsha Varthan, PMP", role: "Project leader",
+      id: "harsha", uni: "Rotman School of Management, University of Toronto", minds: ["Can it be built?", "What will it cost?"], name: "Harsha Varthan, PMP", role: "Project leader",
       bio: "Project Leader II at Ontario Power Generation, delivering nuclear projects. Rotman MBA; B.Tech in Mechanical Engineering.",
-      from: "India", now: "Toronto", link: "https://www.linkedin.com/in/harshavarthan-pmp",
+      from: "India", now: "Toronto, Canada", link: "https://www.linkedin.com/in/harshavarthan-pmp",
       skin: "#8E5A3B", hair: "wavy", glasses: false,
       jacket: "#3B5176", check: true, top: "#F4F1EA", legs: "#33476A", shoes: "#5A3420", watch: true,
       outer: "down", colour: "var(--teal)"

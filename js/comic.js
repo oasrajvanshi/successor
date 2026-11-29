@@ -1,34 +1,40 @@
 (function () {
   const C = window.COMIC, $ = s => document.querySelector(s);
-  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
-  // the cast: one picture, a name label under each person
-  $("#cast").innerHTML = `<img src="${C.cast.img}" alt="${esc(C.cast.alt)}" width="1600" height="900">
-    <figcaption class="cast-labels">${C.cast.people.map(p => `
-      <span class="cast-label${p.lantern ? " is-lantern" : ""}" style="--x:${p.x}%"><b>${esc(p.name)}</b><span>${esc(p.note)}</span></span>`).join("")}
-    </figcaption>`;
-
-  // the strip
-  const overlay = o => {
-    const style = `left:${o.x}%;top:${o.y}%;${o.w ? `width:${o.w}%;` : ""}`;
-    if (o.kind === "feature") return `<span class="ov feature" style="${style}">${esc(o.text)}</span>`;
-    const who = o.who ? `<span class="who">${esc(o.who)}</span>` : "";
-    const photo = o.photo ? `<img class="msg-photo" src="${o.photo}" alt="${esc(o.photoAlt || "")}">` : "";
-    return `<span class="ov ${o.kind}${o.tail ? " tail-" + o.tail : ""}" style="${style}">${who}${photo}${esc(o.text)}</span>`;
+  // one card per picture: the picture, then the words of the story under it
+  const lines = p => {
+    const out = [];
+    (p.before || []).forEach(t => out.push(`<p class="r-cap">${esc(t)}</p>`));
+    (p.overlays || []).filter(o => o.kind !== "feature").forEach(o =>
+      out.push(`<p class="r-line r-${o.kind}">${o.who ? `<b>${esc(o.who)}:</b> ` : ""}“${esc(o.text)}”</p>`));
+    (p.after || []).forEach(t => out.push(`<p class="r-cap">${esc(t)}</p>`));
+    const tags = (p.overlays || []).filter(o => o.kind === "feature").map(o => `<span class="r-tag">${esc(o.text)}</span>`).join("");
+    if (tags) out.push(`<p class="r-tags">${tags}</p>`);
+    return out.join("");
   };
-  const caps = (list, quote) => (list || []).map(t => `<p class="cap${quote ? " quote" : ""}">${esc(t)}</p>`).join("");
+  const ratio = p => p.wide ? 2.1 : p.square ? 1 : 4 / 3;
 
-  $("#strip").innerHTML = C.chapters.map(ch => `
-    <section class="chapter" aria-labelledby="ch-${ch.n}">
-      <h2 class="chapter-title" id="ch-${ch.n}"><span class="ch-n">${ch.n}</span>${esc(ch.title)}</h2>
-      ${ch.panels.map(p => `
-        <figure class="panel${p.wide ? " wide" : ""}${p.square ? " square" : ""}">
-          ${caps(p.before)}
-          <div class="art">
-            <img src="img/comic/${p.img}.webp" alt="${esc(p.alt)}" loading="lazy">
-            ${(p.overlays || []).map(overlay).join("")}
-          </div>
-          ${caps(p.after, p.quote)}
-        </figure>`).join("")}
-    </section>`).join("");
+  const cards = [];
+  cards.push(`<li class="r-card" style="--r:1.78">
+      <div class="r-art"><img src="${C.cast.img}" alt="${esc(C.cast.alt)}" loading="lazy"></div>
+      <div class="r-text"><p class="r-chapter">The family</p>
+        <p class="r-cap">${C.cast.people.map(p => `<b>${esc(p.name)}</b>: ${esc(p.note)}`).join(" ")}</p></div>
+    </li>`);
+  C.chapters.forEach(ch => ch.panels.forEach((p, i) => cards.push(`<li class="r-card" style="--r:${ratio(p)}">
+      <div class="r-art"><img src="img/comic/${p.img}.webp" alt="${esc(p.alt)}" loading="lazy"></div>
+      <div class="r-text">${i === 0 ? `<p class="r-chapter">${ch.n}. ${esc(ch.title)}</p>` : `<p class="r-chapter" aria-hidden="true">&nbsp;</p>`}${lines(p)}</div>
+    </li>`)));
+  const reel = $("#reel");
+  reel.innerHTML = cards.join("");
+
+  const items = [...reel.children], count = $("#reel-count");
+  const current = () => { const x = reel.scrollLeft + 8; let k = 0; items.forEach((el, i) => { if (el.offsetLeft - reel.offsetLeft <= x) k = i; }); return k; };
+  const show = () => { count.textContent = `${current() + 1} of ${items.length}`; };
+  const go = d => { const k = Math.max(0, Math.min(items.length - 1, current() + d)); reel.scrollTo({ left: items[k].offsetLeft - reel.offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  $("#reel-prev").addEventListener("click", () => go(-1));
+  $("#reel-next").addEventListener("click", () => go(1));
+  reel.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } });
+  reel.addEventListener("scroll", () => requestAnimationFrame(show), { passive: true });
+  show();
 })();

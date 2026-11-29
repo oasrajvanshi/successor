@@ -19,9 +19,9 @@
   // box labels: first a neutral reading of the brief, then the same phrase read for our group
   const LABELS = {
     read: {
-      "robotics": "Present in the room", "longer-lives": "More years of care", "strengthening": "People stay at the centre",
-      "relationships": "Care is shared", "simple": "Easy the first time", "affordable": "Within reach of families",
-      "every-stage": "Transitions are hardest"
+      "robotics": "Present in the room", "longer-lives": "More years to live well", "strengthening": "People stay at the centre",
+      "relationships": "The people around us", "simple": "Easy the first time", "affordable": "Within reach of most homes",
+      "every-stage": "Changes across a lifetime"
     },
     ours: {
       "robotics": "A physical guide, not an app", "longer-lives": "Two lifespans", "strengthening": "Transfer of confidence",
@@ -32,13 +32,13 @@
   // what each box means for our team: shown on hover, focus or tap
   const MEANING = {
     read: {
-      "robotics": "For us, robotics means something physically in the room at the moment of care, that can point, show and speak while your hands are busy. Not an app, not a screen.",
-      "longer-lives": "Longer lives means more years of being cared for, and more years of caring. We read it as two lives under one roof: the person, and the person looking after them.",
-      "strengthening": "The robot never does the caring. Its job is to make the people around someone more able and more confident.",
-      "relationships": "Care rests on a circle of people, and that circle keeps changing: a parent, a sibling, a neighbour, a paid helper.",
-      "simple": "Usable the very first time, by anyone, with no setup, no manual and nothing new to learn in a stressful moment.",
-      "affordable": "The families who need it can own it, not just try it: priced like a home appliance, paid once.",
-      "every-stage": "Needs change across a lifetime, and the hardest moments are the handovers between stages, when one kind of support ends before the next begins."
+      "robotics": "Robotics means something physical in the room: it can sense what is happening, decide what to do, and act. That is what sets it apart from an app or a screen.",
+      "longer-lives": "People are living longer. The question is not only how many extra years, but whether those years stay healthy, independent and meaningful.",
+      "strengthening": "The brief rules out replacing people. Technology should make the people in someone’s life more able, not stand in for them.",
+      "relationships": "Family, friends, neighbours and the people paid to help. We looked at who is in a person’s circle, and how that circle changes over time.",
+      "simple": "Usable the first time, by anyone, with no setup and no manual. Older people, and anyone under stress, should not have to learn something new.",
+      "affordable": "Priced so ordinary households can own it, not just try it. We kept cost in view from the very start.",
+      "every-stage": "Needs change from childhood to old age. We asked which moments of change are hardest, and who is left without support when they happen."
     },
     ours: {
       "every-stage": "At 21 or 22, school services end overnight. Parents take over full-time care just as they approach retirement.",
@@ -140,12 +140,24 @@
       const id = box.dataset.term, term = $(`.term[data-term="${id}"]`, board); if (!term) return;
       const bx = rel(box.getBoundingClientRect());
       const tr = [...term.getClientRects()].map(rel).sort((a, c) => Math.hypot(a.cx - bx.cx, a.cy - bx.cy) - Math.hypot(c.cx - bx.cx, c.cy - bx.cy))[0];
-      let sx, sy, ex, ey, c1, c2;
-      if (bx.bt < tr.t - 30) { sx = tr.cx; sy = tr.t - 2; ex = bx.cx; ey = bx.bt + 4; c1 = [sx, sy - 50]; c2 = [ex, ey + 50]; }
-      else if (bx.t > tr.bt + 80) { sx = tr.cx; sy = tr.bt + 4; ex = bx.cx; ey = bx.t - 4; c1 = [sx, sy + 60]; c2 = [ex, ey - 60]; }
-      else if (bx.r < tr.l) { sx = tr.l - 4; sy = tr.cy; ex = bx.r + 4; ey = bx.cy; c1 = [sx - 40, sy]; c2 = [ex + 40, ey]; }
-      else { sx = tr.r + 4; sy = tr.cy; ex = bx.l - 4; ey = bx.cy; c1 = [sx + 40, sy]; c2 = [ex - 40, ey]; }
+      // start on the phrase's underline, end at the middle of the box (the box sits on top, so the line runs into it)
+      const ul = tr.bt - 3, ex = bx.cx, ey = bx.cy;
+      let sx, sy, c1, c2;
+      if (bx.bt < tr.t - 30) { sx = tr.cx; sy = tr.t + 2; c1 = [sx, sy - 70]; c2 = [ex, ey + 90]; }
+      else if (bx.t > tr.bt + 80) {
+        // a phrase at the end of a line is reached from the side, so the line does not cross the words below it
+        const pb = rel($(".prompt", board).getBoundingClientRect());
+        if (bx.cx > tr.cx && tr.r > pb.r - 70) { sx = tr.r; sy = ul; c1 = [sx + 70, sy]; c2 = [ex, ey - 110]; }
+        else if (bx.cx < tr.cx && tr.l < pb.l + 70) { sx = tr.l; sy = ul; c1 = [sx - 70, sy]; c2 = [ex, ey - 110]; }
+        else { sx = tr.cx; sy = ul; c1 = [sx, sy + 80]; c2 = [ex, ey - 90]; }
+      }
+      else if (bx.r < tr.l) { sx = tr.l; sy = ul; c1 = [sx - 60, sy]; c2 = [ex + 90, ey]; }
+      else { sx = tr.r; sy = ul; c1 = [sx + 60, sy]; c2 = [ex - 90, ey]; }
+      const dot = document.createElementNS(NS, "circle");
+      dot.setAttribute("cx", sx); dot.setAttribute("cy", sy); dot.setAttribute("r", 4.5); dot.setAttribute("class", "wire-dot");
+      if (COLOURS[id]) dot.style.setProperty("--c", COLOURS[id][0]); dot.dataset.term = id;
       add(`M${sx} ${sy} C${c1[0]} ${c1[1]}, ${c2[0]} ${c2[1]}, ${ex} ${ey}`, id);
+      svg.appendChild(dot);
     });
   }
 
