@@ -7,6 +7,11 @@
     ["product.html", "The product"],
     ["build.html", "How we will build it"]
   ];
+  // sections of the longer pages, listed under that page in the menu
+  const SECTIONS = {
+    "product.html": [["#product", "Product"], ["#details", "Details"], ["#ergonomics", "Ergonomics"], ["#robot", "How it works"], ["#market", "Getting it"], ["#cost", "Cost"]],
+    "build.html": [["#stages", "Stages"], ["#inside", "Inside"], ["#fabrication", "Fabrication"], ["#software", "Software"], ["#tests", "Tests"]]
+  };
   const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
 
   // Tomo in a single line: egg body, face band with two eyes, two light rings, dock
@@ -29,7 +34,10 @@
     </button>
     <a class="logo-link" href="index.html" aria-label="Tomo, by Hold my Timbits: back to the start">${LOGO}</a>
     <nav class="site-menu" id="site-menu" hidden>
-      <ol>${PAGES.map(([href, label]) => `<li><a href="${href}"${href === here ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ol>
+      <ol>${PAGES.map(([href, label]) => {
+        const cur = href === here, subs = cur && SECTIONS[href] ? SECTIONS[href].filter(([id]) => document.querySelector(id)) : [];
+        return `<li><a href="${href}"${cur ? ' aria-current="page"' : ""}>${label}</a>${subs.length ? `<ul class="sub">${subs.map(([id, l]) => `<li><a href="${id}">${l}</a></li>`).join("")}</ul>` : ""}</li>`;
+      }).join("")}</ol>
     </nav>`;
   document.body.prepend(bar);
 
@@ -41,6 +49,7 @@
     bar.classList.toggle("open", open);
   }
   btn.addEventListener("click", () => set(menu.hidden));
+  menu.querySelectorAll(".sub a").forEach(a => a.addEventListener("click", () => set(false)));
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { set(false); btn.focus(); } });
   document.addEventListener("click", e => { if (!menu.hidden && !bar.contains(e.target)) set(false); });
 })();
