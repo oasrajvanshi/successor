@@ -78,7 +78,8 @@
   const VOICES = [
     { name: "Mother", skin: "#E3B696", hair: "long", glasses: true, top: "#7A4E8C", colour: "var(--pink)" },
     { name: "Parent", skin: "#9A6748", hair: "short", glasses: true, beard: true, jacket: "#3A3A38", top: "#E9E1D3", colour: "var(--cobalt)" },
-    { name: "Specialist", skin: "#B07A55", hair: "long", top: "#1F6B4F", necklace: "#F2B52E", colour: "var(--green)" }
+    { name: "Specialist", skin: "#B07A55", hair: "long", top: "#1F6B4F", necklace: "#F2B52E", colour: "var(--green)" },
+    { name: "Mother", skin: "#8E5A3B", hair: "long", top: "#C0392B", colour: "var(--teal)" }
   ];
   $$(".voice-face").forEach(el => { const v = VOICES[+el.dataset.face]; if (v && window.drawFigure) { el.innerHTML = window.drawFigure(v, 0, 1, { head: true }); el.style.setProperty("--c", v.colour); } });
 
