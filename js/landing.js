@@ -27,7 +27,6 @@
       <h2>${esc(p.name)}</h2>
       <p class="role">${esc(p.role)}</p>
       <p class="bio">${esc(p.bio)}</p>
-      <p class="where">From <b>${esc(p.from)}</b><br>Now in <b>${esc(p.now)}</b></p>
       <a href="${p.link}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
     </li>`).join("");
 

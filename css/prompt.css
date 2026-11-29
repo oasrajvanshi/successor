@@ -71,3 +71,9 @@ html, body { overflow-x: clip; }
 .src-inline { font-size: .85rem; color: var(--teal); }
 .src-inline::before { content: "Source: "; color: var(--ink-soft); }
 .reasons .src + .src { margin-top: .1rem; }
+
+/* in their words */
+.quotes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.quotes li { background: var(--paper-2); border-radius: 22px; padding: 1.4rem 1.5rem; display: grid; align-content: space-between; gap: 1rem; }
+.quotes blockquote { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.35; letter-spacing: -0.01em; }
+.who-said { margin: 0; font-size: .92rem; color: var(--ink-soft); line-height: 1.45; }

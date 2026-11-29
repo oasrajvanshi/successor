@@ -24,12 +24,16 @@
       "every-stage": "Transitions are hardest"
     },
     ours: {
-      "robotics": "Help in the moment of care", "longer-lives": "Two lifespans", "strengthening": "Transfer of confidence",
-      "relationships": "Circle of care", "simple": "Easy for a tired parent", "affordable": "Fits a reduced income",
+      "robotics": "A physical guide, not an app", "longer-lives": "Two lifespans", "strengthening": "Transfer of confidence",
+      "relationships": "Circle of care", "simple": "Nothing new to learn", "affordable": "Within a family budget",
       "every-stage": "The cliff at 21"
     }
   };
-  const AREAS = { "robotics": "b1", "longer-lives": "b2", "strengthening": "b3", "relationships": "b4", "simple": "b5", "affordable": "b6", "every-stage": "b7" };
+  const AREAS = {
+    read: { "robotics": "b1", "longer-lives": "b2", "strengthening": "b3", "relationships": "b4", "simple": "b5", "affordable": "b6", "every-stage": "b7" },
+    // our statement puts the phrases in a different order, so the boxes move to stay close to them
+    ours: { "every-stage": "b1", "longer-lives": "b2", "strengthening": "b3", "relationships": "b4", "robotics": "b5", "simple": "b6", "affordable": "b7" }
+  };
   const paint = (el, id) => { const c = COLOURS[id]; if (c) { el.style.setProperty("--c", c[0]); el.style.setProperty("--on", c[1]); } };
 
   /* ---------- Heads that open into two ideas ---------- */
@@ -53,15 +57,19 @@
   function boardHTML(variant) {
     const read = variant === "read";
     const phrase = (id, text, red) => `<span class="term${red ? " red" : ""}" data-term="${id}" tabindex="0">${text}</span>`;
-    const boxes = T.map(t => `<span class="box" data-term="${t.id}" style="grid-area:${AREAS[t.id]}">${esc(LABELS[variant][t.id])}</span>`).join("");
+    const boxes = T.map(t => `<span class="box" data-term="${t.id}" style="grid-area:${AREAS[variant][t.id]}">${esc(LABELS[variant][t.id])}</span>`).join("");
     return `<svg class="wires" aria-hidden="true"></svg>
-      <span class="sticker">${read ? "Stanford’s prompt" : "Read for our group"}</span>
+      <span class="sticker">${read ? "Stanford’s prompt" : "Our problem statement"}</span>
       ${boxes}
-      <blockquote class="prompt">
+      ${read ? "" : `<blockquote class="prompt">
+        <p>When ${phrase("every-stage", "school services end around 21", 1)}, ${phrase("longer-lives", "ageing parents", 1)} of autistic young adults with high support needs become the whole support system. Everything about their child’s care lives in one head, so ${phrase("strengthening", "when the parent can no longer care,", 1)} ${phrase("relationships", "whoever steps in")}, a sibling or a support worker, starts from zero.</p>
+        <p class="second">These families need help that is ${phrase("robotics", "there in the moment of care")}, ${phrase("simple", "simple")} enough for a tired parent and ${phrase("affordable", "affordable", 1)} on a reduced income.</p>
+      </blockquote>`}
+      ${read ? `<blockquote class="prompt">
         <p>How can ${phrase("robotics", "robotics")} support ${phrase("longer-lives", "longer lives", 1)} while ${phrase("strengthening", "strengthening, rather than replacing,", 1)} the ${phrase("relationships", "relationships and communities")} that make those lives worth living?</p>
         <p class="second">And how can ${phrase("simple", "simple")}, ${phrase("affordable", "affordable", 1)}, and socially supportive robotics solutions help people thrive at ${phrase("every-stage", "every stage of life", 1)}?</p>
-        ${read ? `<footer>Stanford Center on Longevity, 2026–27 Design Challenge: Human-Centered Robotics for Longevity. <a href="https://longevity.stanford.edu/design-challenge/" target="_blank" rel="noopener noreferrer">Read the brief</a></footer>` : ""}
-      </blockquote>`;
+        <footer>Stanford Center on Longevity, 2026–27 Design Challenge: Human-Centered Robotics for Longevity. <a href="https://longevity.stanford.edu/design-challenge/" target="_blank" rel="noopener noreferrer">Read the brief</a></footer>
+      </blockquote>` : ""}`;
   }
   $$(".board").forEach(b => {
     b.innerHTML = boardHTML(b.dataset.variant);
