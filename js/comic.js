@@ -38,3 +38,19 @@
   reel.addEventListener("scroll", () => requestAnimationFrame(show), { passive: true });
   show();
 })();
+
+/* Lights down: the page fades to dark while the story video plays */
+(function () {
+  const video = document.querySelector(".story-video");
+  if (!video) return;
+  const shade = document.createElement("div");
+  shade.className = "lights-shade";
+  shade.setAttribute("aria-hidden", "true");
+  document.body.appendChild(shade);
+  const dim = on => document.body.classList.toggle("lights-down", on);
+  video.addEventListener("play", () => dim(true));
+  video.addEventListener("pause", () => dim(false));
+  video.addEventListener("ended", () => dim(false));
+  shade.addEventListener("click", () => video.pause());
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("lights-down")) video.pause(); });
+})();

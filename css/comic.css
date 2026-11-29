@@ -95,3 +95,10 @@ html, body { overflow-x: hidden; }
 .r-end .ending-line { color: var(--paper); font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 0; text-align: center; }
 .reel-wrap { overflow: hidden; padding-bottom: 4px; } .reel { width: 100%; overscroll-behavior-x: contain; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } .r-text { min-width: 0; overflow-wrap: anywhere; }
+
+/* lights down while the video plays */
+.lights-shade { position: fixed; inset: 0; z-index: 40; background: #121211; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+.lights-down .lights-shade { opacity: .94; pointer-events: auto; cursor: pointer; }
+.story-video { position: relative; transition: box-shadow .6s ease; }
+.lights-down .story-video { z-index: 41; box-shadow: 0 30px 90px rgba(0, 0, 0, .55); }
+@media (prefers-reduced-motion: reduce) { .lights-shade, .story-video { transition: none; } }
