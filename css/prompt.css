@@ -77,3 +77,42 @@ html, body { overflow-x: clip; }
 .quotes li { background: var(--paper-2); border-radius: 22px; padding: 1.4rem 1.5rem; display: grid; align-content: space-between; gap: 1rem; }
 .quotes blockquote { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.35; letter-spacing: -0.01em; }
 .who-said { margin: 0; font-size: .92rem; color: var(--ink-soft); line-height: 1.45; }
+
+/* what each box means for us: a small note on hover, focus or tap */
+.board .box { cursor: help; }
+.tip { position: absolute; z-index: 5; left: 50%; top: calc(100% + 12px); width: max-content; max-width: min(300px, 80vw);
+  background: var(--ink); color: var(--paper); font-family: var(--text); font-weight: 400; font-size: .92rem; line-height: 1.45; text-align: left;
+  padding: .7rem .9rem; border-radius: 14px; box-shadow: 0 10px 28px rgba(43, 43, 41, .18);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -4px); transition: opacity .18s, transform .18s, visibility .18s; pointer-events: none; }
+.tip::before { content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; background: var(--ink); transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+@media (hover: hover) { .box:hover .tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); } }
+.box:focus-visible .tip, .box.tip-open .tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.box:hover, .box:focus-visible, .box.tip-open { z-index: 6; }
+/* boxes on the top row open their note downwards; the bottom row opens upwards */
+.board > .box[style*="b5"] .tip, .board > .box[style*="b6"] .tip, .board > .box[style*="b7"] .tip { top: auto; bottom: calc(100% + 12px); }
+.board > .box[style*="b5"] .tip::before, .board > .box[style*="b6"] .tip::before, .board > .box[style*="b7"] .tip::before { top: auto; bottom: -6px; }
+@media (max-width: 1000px) {
+  .board .box { flex-direction: column; }
+  .tip { position: static; display: none; width: auto; max-width: none; margin-top: .55rem; transform: none; opacity: 1; visibility: visible;
+    background: rgba(255, 255, 255, .9); color: var(--ink); box-shadow: none; font-size: .9rem; }
+  .tip::before { display: none; }
+  .box.tip-open .tip, .box:focus-visible .tip { display: block; transform: none; }
+  .box:hover .tip { transform: none; }
+}
+
+/* faces beside each quote */
+.said-by { display: grid; grid-template-columns: 76px 1fr; gap: .9rem; align-items: center; }
+.voice-face .bust { width: 76px; display: block; }
+.voice-face .brain { display: none; }
+@media (min-width: 1001px) {
+  /* side columns anchor their note to the outer edge so it stays on screen */
+  .board > .box:is([style*="b1"], [style*="b3"], [style*="b5"]) .tip { left: 0; }
+  .board > .box:is([style*="b2"], [style*="b4"], [style*="b7"]) .tip { left: auto; right: 0; }
+  .board > .box:is([style*="b1"], [style*="b3"], [style*="b5"], [style*="b2"], [style*="b4"], [style*="b7"]) .tip { transform: translateY(-4px); }
+  .board > .box:is([style*="b1"], [style*="b3"], [style*="b5"], [style*="b2"], [style*="b4"], [style*="b7"]):is(:focus-visible, .tip-open) .tip { transform: none; }
+  .board > .box:is([style*="b1"], [style*="b3"], [style*="b5"]) .tip::before { left: 2.5rem; }
+  .board > .box:is([style*="b2"], [style*="b4"], [style*="b7"]) .tip::before { left: auto; right: 2.5rem; transform: rotate(45deg); }
+}
+@media (min-width: 1001px) and (hover: hover) {
+  .board > .box:is([style*="b1"], [style*="b3"], [style*="b5"], [style*="b2"], [style*="b4"], [style*="b7"]):hover .tip { transform: none; }
+}

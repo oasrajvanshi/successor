@@ -111,18 +111,23 @@
     // lower head, the opening, the face
     s += `<rect x="100" y="114" width="20" height="26" rx="6" fill="${p.skin}"/>`;
     s += `<ellipse cx="110" cy="92" rx="30" ry="35" fill="${p.skin}"/>`;
-    s += `<ellipse class="opening" cx="110" cy="78" rx="27" ry="7" fill="${p.colour}"/>`;
     if (p.beard) s += `<path d="M99 106 Q110 101 121 106 Q110 108 99 106Z M104 119 Q110 117 116 119 L114 125 Q110 127 106 125Z" fill="${hairC}" opacity=".85"/>`;
     s += `<circle cx="99" cy="92" r="2.6" fill="#241914"/><circle cx="121" cy="92" r="2.6" fill="#241914"/>`;
     s += `<circle cx="92" cy="104" r="6" fill="#E77F7F" opacity=".35"/><circle cx="128" cy="104" r="6" fill="#E77F7F" opacity=".35"/>`;
     s += `<path d="M101 109 Q110 ${p.beard ? 115 : 116} 119 109" fill="none" stroke="#241914" stroke-width="2.4" stroke-linecap="round"/>`;
     if (p.glasses) s += `<g fill="none" stroke="#241914" stroke-width="2.4"><circle cx="99" cy="92" r="9"/><circle cx="121" cy="92" r="9"/><path d="M108 92 L112 92"/></g>`;
-    // the lid: top of the skull and the hair on it, hinged at the left temple
-    let lid = `<path d="M82.5 79 A30 35 0 0 1 137.5 79 Z" fill="${p.skin}"/>`;
-    if (p.hair === "long") lid += `<path d="M80 92 Q80 52 110 52 Q140 52 140 92 Q138 80 137 79 L83 79 Q81 84 80 92Z" fill="${hairC}"/>`;
-    if (p.hair === "short") lid += `<path d="M80 88 Q76 48 110 50 Q144 48 140 88 Q139 82 137 79 L83 79 Q81 82 80 88Z" fill="${hairC}"/>`;
-    if (p.hair === "wavy") lid += `<path d="M80 88 Q74 64 86 56 Q90 44 104 48 Q114 40 126 48 Q140 48 140 62 Q146 74 140 88 Q139 82 137 79 L83 79 Q81 82 80 88Z" fill="${hairC}"/>`;
-    s += `<g class="lid">${lid}</g>`;
+    // top of the head and its hair
+    let top = `<path d="M82.5 79 A30 35 0 0 1 137.5 79 Z" fill="${p.skin}"/>`;
+    if (p.hair === "long") top += `<path d="M80 92 Q80 52 110 52 Q140 52 140 92 Q138 80 137 79 L83 79 Q81 84 80 92Z" fill="${hairC}"/>`;
+    if (p.hair === "short") top += `<path d="M80 88 Q76 48 110 50 Q144 48 140 88 Q139 82 137 79 L83 79 Q81 82 80 88Z" fill="${hairC}"/>`;
+    if (p.hair === "wavy") top += `<path d="M80 88 Q74 64 86 56 Q90 44 104 48 Q114 40 126 48 Q140 48 140 62 Q146 74 140 88 Q139 82 137 79 L83 79 Q81 82 80 88Z" fill="${hairC}"/>`;
+    s += top;
+    // the brain: grows out of the top of the head when the person is opened
+    const lobes = [[93, 50, 10], [101, 40, 11], [113, 36, 11.5], [125, 40, 11], [131, 50, 10], [121, 54, 10], [102, 54, 10], [112, 47, 12]];
+    let brain = lobes.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("");
+    brain = `<g class="brain-fill">${brain}</g>`;
+    brain += `<g class="brain-folds"><path d="M112 27 Q108 38 113 47 Q116 55 112 63"/><path d="M95 44 Q101 46 99 52 M104 34 Q99 40 104 44 M121 32 Q126 38 121 43 M128 46 Q123 49 126 55 M100 58 Q106 56 107 60 M118 59 Q120 55 125 58"/></g>`;
+    s += `<g class="brain">${brain}</g>`;
     return `<svg class="bust" viewBox="40 34 140 140" aria-hidden="true">${s}</svg>`;
   }
 

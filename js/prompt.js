@@ -29,6 +29,27 @@
       "every-stage": "The cliff at 21"
     }
   };
+  // what each box means for our team: shown on hover, focus or tap
+  const MEANING = {
+    read: {
+      "robotics": "For us, robotics means something physically in the room at the moment of care, that can point, show and speak while your hands are busy. Not an app, not a screen.",
+      "longer-lives": "Longer lives means more years of being cared for, and more years of caring. We read it as two lives under one roof: the person, and the person looking after them.",
+      "strengthening": "The robot never does the caring. Its job is to make the people around someone more able and more confident.",
+      "relationships": "Care rests on a circle of people, and that circle keeps changing: a parent, a sibling, a neighbour, a paid helper.",
+      "simple": "Usable the very first time, by anyone, with no setup, no manual and nothing new to learn in a stressful moment.",
+      "affordable": "The families who need it can own it, not just try it: priced like a home appliance, paid once.",
+      "every-stage": "Needs change across a lifetime, and the hardest moments are the handovers between stages, when one kind of support ends before the next begins."
+    },
+    ours: {
+      "every-stage": "At 21 or 22, school services end overnight. Parents take over full-time care just as they approach retirement.",
+      "longer-lives": "An ageing parent and an autistic adult child who will most likely outlive them. Supporting one life without the other fails both.",
+      "strengthening": "Parents don’t hand over care because nobody else feels ready. We want to pass on the parent’s confidence, not just their notes.",
+      "relationships": "A sibling on Sundays, a grandparent who needs help too, a support worker in a new home. The people change; the care should not.",
+      "robotics": "Help in the bathroom or kitchen, mid-routine, when the person helping cannot stop to read a binder or a phone.",
+      "simple": "Usable by a tired parent at 9pm, and by an adult who communicates through taps and gestures.",
+      "affordable": "Under $300, paid once, and reachable through disability funding families already use."
+    }
+  };
   const AREAS = {
     read: { "robotics": "b1", "longer-lives": "b2", "strengthening": "b3", "relationships": "b4", "simple": "b5", "affordable": "b6", "every-stage": "b7" },
     // our statement puts the phrases in a different order, so the boxes move to stay close to them
@@ -53,11 +74,19 @@
     }));
   }
 
+  /* ---------- Faces for the people we interviewed: illustrations, not their likeness ---------- */
+  const VOICES = [
+    { name: "Mother", skin: "#E3B696", hair: "long", glasses: true, top: "#7A4E8C", colour: "var(--pink)" },
+    { name: "Parent", skin: "#9A6748", hair: "short", glasses: true, beard: true, jacket: "#3A3A38", top: "#E9E1D3", colour: "var(--cobalt)" },
+    { name: "Specialist", skin: "#B07A55", hair: "long", top: "#1F6B4F", necklace: "#F2B52E", colour: "var(--green)" }
+  ];
+  $$(".voice-face").forEach(el => { const v = VOICES[+el.dataset.face]; if (v && window.drawFigure) { el.innerHTML = window.drawFigure(v, 0, 1, { head: true }); el.style.setProperty("--c", v.colour); } });
+
   /* ---------- The prompt, built twice ---------- */
   function boardHTML(variant) {
     const read = variant === "read";
     const phrase = (id, text, red) => `<span class="term${red ? " red" : ""}" data-term="${id}" tabindex="0">${text}</span>`;
-    const boxes = T.map(t => `<span class="box" data-term="${t.id}" style="grid-area:${AREAS[variant][t.id]}">${esc(LABELS[variant][t.id])}</span>`).join("");
+    const boxes = T.map(t => `<span class="box" data-term="${t.id}" tabindex="0" aria-describedby="tip-${variant}-${t.id}" style="grid-area:${AREAS[variant][t.id]}">${esc(LABELS[variant][t.id])}<span class="tip" role="tooltip" id="tip-${variant}-${t.id}">${esc(MEANING[variant][t.id])}</span></span>`).join("");
     return `<svg class="wires" aria-hidden="true"></svg>
       <span class="sticker">${read ? "Stanford’s prompt" : "Our problem statement"}</span>
       ${boxes}
@@ -79,6 +108,11 @@
       ["mouseenter", "focus"].forEach(ev => el.addEventListener(ev, () => on(true)));
       ["mouseleave", "blur"].forEach(ev => el.addEventListener(ev, () => on(false)));
     });
+    $$(".box", b).forEach(box => box.addEventListener("click", () => {
+      const was = box.classList.contains("tip-open");
+      $$(".box.tip-open").forEach(x => x.classList.remove("tip-open"));
+      if (!was) box.classList.add("tip-open");
+    }));
   });
 
   /* ---------- What we deduced ---------- */
@@ -175,17 +209,8 @@
       el.style.strokeDasharray = len;
       return { el, len, cum };
     };
-    // each gap gets a fine, curling strand, like a single hair falling straight down
-    const strand = ([a, b]) => {
-      const len = b[1] - a[1], pitch = narrow ? 16 : 22, turnsN = Math.max(2, Math.round(len / pitch));
-      const v = len / (turnsN * 2 * Math.PI), A = narrow ? 6 : 9, B = v * 2.1, pts = [];
-      const N = turnsN * 40;
-      for (let k = 0; k <= N; k++) {
-        const t = k / N, th = t * turnsN * 2 * Math.PI, env = Math.sin(Math.PI * t);   // calm at both ends
-        pts.push([a[0] + A * env * Math.sin(th), a[1] + v * th - B * env * Math.sin(th + Math.PI / 2) + B * env]);
-      }
-      return pts;
-    };
+    // each gap gets one fine, straight line
+    const strand = ([a, b]) => [a, b];
     threads = [
       ...TEAM.map((p, i) => make(phase1[i], p.colour, narrow ? 3 : 5)),
       ...segs.map(s => make(strand(s), ink, narrow ? 1.3 : 1.6))

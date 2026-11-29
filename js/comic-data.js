@@ -52,9 +52,13 @@ window.COMIC = {
           before: ["Alex taps the top for “again”. The playlist keeps going without her."],
           after: ["Linda sits down with her tea. The first time in weeks."],
           overlays: [ { kind: "feature", text: "Tap the top: again, or next", x: 24, y: 86 } ] },
-        { img: "p07", square: true, alt: "Alex slides the lid closed over the lantern’s camera; Linda nods.",
-          before: ["Some moments are Alex’s own. He closes the lid."],
-          overlays: [ { kind: "feature", text: "Lid closed: nothing is recorded", x: 52, y: 5 } ] },
+        { img: "p07", square: true, alt: "Alex pulls on his green hoodie by himself while the lantern projects a picture of a T-shirt onto the wall; Linda walks past the doorway with laundry.",
+          before: ["Some routines Alex can run on his own. He taps the lantern, and Mum’s voice walks him through getting dressed."],
+          after: ["Linda gets on with her day."],
+          overlays: [
+            { kind: "voice", who: "Linda’s voice", text: "T-shirt on? Now your green hoodie.", x: 50, y: 4, w: 36, tail: "br" },
+            { kind: "feature", text: "Projects the next step", x: 56, y: 90 }
+          ] },
         { img: "p08", wide: true, alt: "In Rose’s room the lantern lights her pills, while next door Linda helps Alex.",
           before: ["Linda turns the dial to Rose. The lantern turns to her pill shelf…"],
           after: ["…so Linda can stay with Alex. One carer, two rooms."],

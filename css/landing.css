@@ -170,10 +170,11 @@ a { color: inherit; }
 .face-name { font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
 
 .bust { overflow: visible; }
-.lid { transform-box: view-box; transform-origin: 82px 79px; transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); }
-.opening { opacity: 0; transition: opacity .2s; }
-.mind:hover .lid, .mind.open .lid, .mind:focus-within .lid { transform: translate(-6px, -12px) rotate(-42deg); }
-.mind:hover .opening, .mind.open .opening, .mind:focus-within .opening { opacity: 1; }
+/* the brain grows out of the top of the head */
+.brain { transform-box: view-box; transform-origin: 112px 66px; transform: translateY(14px) scale(.15); opacity: 0; transition: transform .55s cubic-bezier(.3, 1.5, .5, 1), opacity .2s; }
+.brain-fill { fill: #F2A9BA; }
+.brain-folds { fill: none; stroke: #C9607C; stroke-width: 2; stroke-linecap: round; }
+.mind:hover .brain, .mind.open .brain, .mind:focus-within .brain { transform: none; opacity: 1; }
 .ideas { list-style: none; margin: 0; padding: 0; position: absolute; left: 50%; bottom: calc(100% + 1.4rem); width: max-content; display: grid; gap: .45rem; justify-items: center; pointer-events: none; transform: translateX(-50%); }
 .ideas li { white-space: nowrap; background: var(--c); color: var(--on, #fff); font-weight: 600; font-size: .98rem; line-height: 1.25; padding: .5rem .9rem; border-radius: 999px; text-align: center;
   opacity: 0; transform: translateY(70px) scale(.4); transition: opacity .25s, transform .5s cubic-bezier(.3, 1.4, .5, 1); }
@@ -184,7 +185,7 @@ a { color: inherit; }
 .mind:hover .ideas li:nth-child(2), .mind.open .ideas li:nth-child(2), .mind:focus-within .ideas li:nth-child(2) { transform: translateX(10px) rotate(2deg); }
 .spiral-down { display: block; width: 100%; max-width: 900px; height: clamp(260px, 38vw, 400px); margin: .5rem auto 0; overflow: visible; }
 .spiral-down path { fill: none; stroke-width: 5; stroke-linecap: round; }
-@media (prefers-reduced-motion: reduce) { .lid, .ideas li { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .brain, .ideas li { transition: none; } }
 .bridge { font-family: var(--display); font-weight: 500; color: var(--teal); font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.35; letter-spacing: -0.01em; max-width: 40ch; margin: clamp(2rem, 4vw, 3rem) auto 0; }
 @media (max-width: 640px) {
   .minds { gap: .4rem; margin-top: 8rem; position: relative; }
@@ -219,3 +220,17 @@ a { color: inherit; }
 .hmw { max-width: 760px; margin: 2.75rem auto 0; text-align: left; border: 4px solid var(--ink); border-radius: 28px; padding: 1.4rem 1.6rem; background: var(--paper); }
 .hmw h3 { font-family: var(--display); font-weight: 700; color: var(--teal); font-size: 1.2rem; margin: 0 0 .5rem; }
 .hmw p { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.4; letter-spacing: -0.01em; }
+
+/* Rotman: why this team, for this brief */
+.rotman { position: relative; max-width: 760px; margin: 2.5rem auto 0; padding: 1.6rem 1.8rem 1.7rem; border-radius: 28px; background: var(--ink); color: var(--paper); text-align: left; overflow: hidden; }
+.rotman::after { content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; border: 18px solid var(--mustard); opacity: .9; }
+.rotman-kicker { position: relative; z-index: 1; display: inline-block; margin: 0 0 .8rem; background: var(--mustard); color: var(--ink); font-weight: 700; font-size: .92rem; padding: .2rem .7rem; border-radius: 999px; }
+.rotman h2 { position: relative; z-index: 1; font-family: var(--display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.02; font-size: clamp(1.8rem, 3.6vw, 2.8rem); margin: 0 0 .8rem; max-width: 18ch; }
+.rotman p:last-child { position: relative; z-index: 1; margin: 0; font-size: 1.02rem; line-height: 1.6; color: #E9E1D3; max-width: 60ch; }
+
+/* links to the deck and form answers, shown once they exist */
+.more-links { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0 0; }
+.more-links[hidden] { display: none; }
+.more-links a { color: var(--ink); font-weight: 600; text-decoration: none; border: 2px solid var(--ink); padding: .6rem 1.2rem; border-radius: 999px; }
+.more-links a:hover { background: var(--ink); color: var(--paper); }
+.rotman + .start { margin-top: 1.75rem; }
