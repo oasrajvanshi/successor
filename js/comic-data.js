@@ -10,7 +10,7 @@ window.COMIC = {
     people: [
       { name: "Linda", note: "61, Alex’s mum. Knows everything about his care.", x: 9 },
       { name: "Tomo", note: "Captures Linda’s know-how. Guides whoever steps in.", x: 23, lantern: true },
-      { name: "Alex", note: "22, autistic, high support needs. Just left school.", x: 37 },
+      { name: "Alex", note: "21, autistic, high support needs. Just left school.", x: 37 },
       { name: "Rose", note: "84, Linda’s mother. Her health is slipping.", x: 54 },
       { name: "Sam", note: "28, Alex’s brother. Wants to help, never has alone.", x: 73 },
       { name: "Jordan", note: "Support worker at Alex’s new home.", x: 91 }
@@ -21,7 +21,7 @@ window.COMIC = {
       n: 1, title: "The cliff",
       panels: [
         { img: "p01", wide: true, alt: "Linda waits at the school gate as Alex walks out on his last day.",
-          before: ["Alex is 22. Today his school days end."],
+          before: ["Alex is 21. Today his school days end."],
           after: ["Tomorrow, Linda becomes his teacher, therapist and timetable."] },
         { img: "p02", alt: "Alex points at the speaker for the same song; Linda gets up again, tea gone cold.",
           before: ["Same song. Again. That’s how Alex likes it."],
@@ -109,7 +109,7 @@ window.COMIC = {
           after: ["He carries Tomo in himself, and hands it over."] },
         { img: "p16", alt: "Jordan listens to Tomo in the kitchen while Alex eats breakfast and Linda watches from the door.",
           overlays: [ { kind: "voice", who: "Linda’s voice", text: "He likes the blue towel first.", x: 28, y: 40, w: 32, tail: "bl" } ],
-          after: ["Jordan learns in a week what took Linda twenty-two years.", "Linda’s care goes with him."] }
+          after: ["Jordan learns in a week what took Linda twenty-one years.", "Linda’s care goes with him."] }
       ]
     }
   ]
